@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://bihu1218.github.io/sitemap.xml
