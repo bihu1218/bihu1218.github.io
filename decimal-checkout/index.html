@@ -1,0 +1,1794 @@
+<!doctype html>
+<html lang="zh-CN" data-pack="template-default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <style>
+/* ==== graybox.css ==== */
+:root {
+  --ga-pack: template-default;
+  --ga-sky: #f1ce9b;
+  --ga-surface: #fff3d1;
+  --ga-ink: #322c33;
+  --ga-accent: #983f34;
+  --ga-on-accent: #ffffff;
+  --ga-danger: #852c34;
+  --ga-success: #3f705e;
+  --ga-mid: #c48e72;
+  --ga-night: #564053;
+  --ga-ground: #b88356;
+  --ga-font: system-ui, "PingFang SC", sans-serif;
+  --ga-weight: 500;
+  --ga-border: 2px;
+  --ga-type-small: 14px;
+  --ga-type-body: 16px;
+  --ga-type-label: 22px;
+  --ga-type-title: 34px;
+  --ga-type-display: 62px;
+  --ga-type-readable: max(var(--ga-type-body), 18px);
+  --ga-idle: 1800ms;
+  --ga-radius-action: 7px;
+  --ga-radius-edge: 5px;
+  --ga-shadow: 3px 3px 0 var(--ga-ink);
+  --ga-fast: 125ms;
+  --ga-ease: ease-out;
+  --cue-wave: triangle;
+  --ga-space-xs: 4px;
+  --ga-space-sm: 7px;
+  --ga-space-md: 11px;
+  --ga-space-lg: 20px;
+  --ga-space-xl: 32px;
+}
+/* Components inherit semantic roles. Gameplay layout, placement and copy belong to the game. */
+:root {
+  color: var(--ga-ink);
+  background: var(--ga-sky);
+  font: var(--ga-weight) var(--ga-type-body)/1.25 var(--ga-font);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+.ga-button, .ga-panel, .ga-dialogue, .ga-tooltip, .ga-hud, .ga-menu, .ga-card, .ga-toast {
+  color: var(--ga-ink);
+  background: var(--ga-surface);
+  border: var(--ga-border) solid var(--ga-ink);
+  border-radius: var(--ga-radius-edge);
+  box-shadow: var(--ga-shadow);
+}
+.ga-button {
+  appearance: none;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: var(--ga-space-sm) var(--ga-space-md);
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--ga-radius-action);
+  transition: background-color var(--ga-fast) var(--ga-ease), transform var(--ga-fast) var(--ga-ease);
+}
+.ga-button:is(:hover, [aria-pressed="true"]):not(:disabled), .ga-button[data-primary] {
+  color: var(--ga-on-accent);
+  background: var(--ga-accent);
+}
+.ga-button:active:not(:disabled) { transform: translateY(2px); }
+.ga-button:disabled { opacity: .58; cursor: default; }
+.ga-button:focus-visible, .ga-menu :is(a, button):focus-visible {
+  outline: 3px solid var(--ga-ink);
+  box-shadow: 0 0 0 2px var(--ga-surface);
+  outline-offset: 2px;
+}
+.ga-panel, .ga-dialogue, .ga-menu, .ga-card, .ga-toast { padding: var(--ga-space-md); }
+.ga-dialogue { position: relative; overflow-wrap: anywhere; }
+.ga-hud, .ga-tooltip { padding: var(--ga-space-xs) var(--ga-space-md); }
+.ga-hud { font-variant-numeric: tabular-nums; }
+.ga-tooltip { font-size: var(--ga-type-small); }
+.ga-menu { min-inline-size: min(15rem, 90vw); }
+.ga-menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ga-space-sm); }
+.ga-menu .ga-button { inline-size: 100%; text-align: start; }
+.ga-card :is(h2,h3,p) { margin-block: 0 var(--ga-space-sm); }
+.ga-toast[data-tone="success"] { border-color: var(--ga-success); }
+.ga-toast[data-tone="danger"] { border-color: var(--ga-danger); }
+
+@media (min-width: 700px) {
+  :root, .ga-tooltip { font-size: var(--ga-type-readable); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --ga-fast: 0ms; --ga-action: 0ms; --ga-idle: 0ms; }
+  .ga-button { transition: none; }
+}
+
+
+/* ==== shell.css ==== */
+:root {
+  --safe: clamp(var(--ga-space-md), 2.6vw, var(--ga-space-xl));
+  --body-size: max(var(--ga-type-body), var(--ga-type-readable));
+  --tutorial-top: clamp(132px, 21vh, 174px);
+}
+html, body { width: 100%; min-height: 100dvh; margin: 0; }
+body { font-size: var(--body-size); }
+h1, h2, p { margin: 0; }
+#stage { position: fixed; inset: 0; overflow: clip; isolation: isolate; }
+#stage > canvas, #scenery, #objects { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#objects { z-index: 2; }
+#scenery { z-index: 1; }
+#mast { position: absolute; inset: var(--safe) var(--safe) auto; z-index: 4; pointer-events: none; }
+#mast h1 { width: fit-content; max-width: 100%; color: var(--ga-ink); font-size: var(--ga-type-display); line-height: .98; }
+.goal { width: fit-content; max-width: 100%; margin-top: var(--ga-space-xs); font-weight: var(--ga-weight); }
+#settings { position: absolute; right: 0; top: 0; display: flex; gap: var(--ga-space-xs); pointer-events: auto; }
+#stats { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ga-space-xs); margin-top: var(--ga-space-sm); }
+.measure { font-weight: var(--ga-weight); color: var(--ga-ink); background: var(--ga-surface); padding: var(--ga-space-xs) var(--ga-space-sm); font-variant-numeric: tabular-nums; }
+.measure[data-ga-level="danger"] { color: var(--ga-on-accent); background: var(--ga-danger); }
+.measure b { margin-inline-start: var(--ga-space-xs); }
+.annotation, .target { position: absolute; translate: -50% -50%; }
+.annotation { text-align: center; color: var(--ga-ink); background: var(--ga-surface); padding: var(--ga-space-xs) var(--ga-space-sm); line-height: 1.15; }
+.target { pointer-events: auto; line-height: 1.1; }
+.target.idle { width: max-content; max-width: 105px; white-space: nowrap; }
+.target .symbol { display: inline-block; margin-inline-end: var(--ga-space-xs); }
+.action-sub { display: block; margin-top: var(--ga-space-xs); font-size: max(var(--ga-type-small), var(--ga-type-body)); }
+#news { position: absolute; z-index: 3; left: var(--safe); bottom: var(--safe); max-width: min(78vw, 540px); pointer-events: none; }
+#end, #menu { position: absolute; z-index: 12; left: 50%; top: 50%; translate: -50% -50%; width: min(460px, calc(100% - 34px)); text-align: center; }
+#end::before, #menu::before { content: ""; position: absolute; inset: 0; box-shadow: 0 0 0 100vmax var(--veil); pointer-events: none; }
+#end :is(p,h2), #menu h2 { margin-bottom: var(--ga-space-sm); }
+#end h2, #menu h2 { font-size: var(--ga-type-title); line-height: 1; }
+#end button, #menu button { width: auto; text-align: center; }
+#tally { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ga-space-xs); margin-block: var(--ga-space-md); }
+.seal { margin: 0 auto var(--ga-space-sm); width: 60px; height: 60px; border: var(--ga-border) solid var(--ga-ink); border-radius: var(--ga-radius-icon, var(--ga-radius-edge)); background: var(--ga-success); position: relative; }
+.seal::before { content: ""; position: absolute; inset: 16px 14px 20px 14px; border: solid var(--ga-surface); border-width: 0 var(--ga-border) var(--ga-border) 0; rotate: 45deg; }
+[data-status="lost"] .seal { background: var(--ga-danger); }
+[data-status="lost"] .seal::before { inset: 27px 14px; border: 0; background: var(--ga-surface); rotate: 0deg; }
+:root { --veil-local: color-mix(in srgb, var(--ga-night) 48%, transparent); }
+#end::before, #menu::before { --veil: var(--veil-local); }
+.annotation.speech { width: min(180px, 48vw); display: flex; align-items: center; gap: var(--ga-space-xs); text-align: start;
+  translate: -50% -100%; border: var(--ga-border) solid var(--ga-ink); border-radius: var(--ga-radius-edge);
+  box-shadow: var(--ga-shadow); font-size: max(var(--ga-type-small), var(--ga-type-body)); }
+.annotation.speech canvas { flex: 0 0 25px; width: 25px; height: 25px; }
+.annotation.speech::after { content: ""; position: absolute; left: calc(50% - 4px + var(--tail, 0px)); bottom: -5px;
+  width: 8px; height: 8px; rotate: 45deg; border-right: var(--ga-border) solid var(--ga-ink);
+  border-bottom: var(--ga-border) solid var(--ga-ink); background: var(--ga-surface); }
+@media (max-width: 679px) {
+  :root { --tutorial-top: 168px; }
+  #mast { top: calc(44px + var(--ga-space-sm)); }
+  #mast h1 { font-size: var(--ga-type-title); }
+  #settings { top: calc(-44px - var(--ga-space-xs)); }
+  #stats { margin-top: var(--ga-space-xs); }
+  #news { bottom: max(var(--ga-space-sm), env(safe-area-inset-bottom)); max-width: calc(100% - 24px); }
+}
+@media (max-height: 500px) and (min-width: 680px) { :root { --tutorial-top: 102px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+}
+
+/* ==== tutorial.css ==== */
+.ga-tutorial { position: fixed; inset: 0; z-index: 9; pointer-events: none; }
+.ga-tutorial__goal, .ga-tutorial__prompt, .ga-tutorial__confirmed {
+  position: absolute; margin: 0; inline-size: max-content;
+  max-inline-size: min(18rem, calc(100% - 16px));
+  overflow-wrap: anywhere;
+}
+.ga-tutorial__goal { display: none; }
+.ga-tutorial__controls { position: absolute; inset: var(--tutorial-top) var(--safe) auto auto; }
+.ga-tutorial__toggle { pointer-events: auto; }
+.ga-tutorial__spot {
+  position: absolute; border-radius: var(--ga-radius-action);
+  outline: var(--ga-border) solid var(--ga-on-accent);
+  box-shadow: 0 0 0 3px var(--ga-accent);
+}
+.ga-tutorial__cue {
+  position: absolute; inset-block-start: calc(50% - .55rem);
+  inset-inline-start: calc(100% + 3px); inline-size: 1.15rem; block-size: 1.15rem;
+  background: var(--ga-on-accent); filter: drop-shadow(0 0 2px var(--ga-ink));
+  clip-path: polygon(0 50%, 65% 0, 65% 32%, 100% 32%, 100% 68%, 65% 68%, 65% 100%);
+  animation: point var(--ga-idle) ease-in-out infinite alternate;
+}
+.ga-tutorial__cue[data-side="left"] { inset-inline-start: auto; inset-inline-end: calc(100% + 3px); scale: -1 1; }
+@keyframes point { to { translate: 4px 0; } }
+.ga-tutorial__live { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+body:has(#menu:not([hidden])) .ga-tutorial,
+body:has(#end:not([hidden])) .ga-tutorial { visibility: hidden; }
+.past-tutorial :is(.ga-tutorial__confirmed,.ga-tutorial__controls) { visibility: hidden; }
+
+/* 单文件版：隐藏教程开关，避免遮挡题目气泡 */
+.ga-tutorial__controls { display: none; }
+
+/* ==== scene.css ==== */
+.annotation.order-ticket {
+  padding: var(--ga-space-sm); border: var(--ga-border) solid var(--ga-ink);
+  box-shadow: var(--ga-shadow); rotate: -2deg; font-weight: var(--ga-weight);
+}
+.annotation.name { border: var(--ga-border) solid var(--ga-ink); border-radius: var(--ga-radius-edge); }
+.annotation.current { background: var(--ga-ink); color: var(--ga-surface); }
+.station { min-height: 50px; }
+.measure.clock { border-radius: var(--ga-radius-edge); }
+#mast h1, #mast .goal { color: var(--ga-ink); background: var(--ga-surface); }
+
+  </style>
+</head>
+<body>
+  <main data-ga-world data-ga-art-stage id="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div id="scenery"></div>
+    <div id="objects"></div>
+    <header id="mast">
+      <div id="settings" data-ga-hud>
+        <button type="button" class="ga-button setting" data-ga-locale-switch id="locale"></button>
+        <button type="button" class="ga-button setting" id="sound"></button>
+        <button type="button" class="ga-button setting" id="pause"></button>
+      </div>
+      <h1 data-ga-copy="title"></h1>
+      <p class="goal" data-ga-goal></p>
+      <div id="stats" data-ga-hud="critical"></div>
+    </header>
+    <div id="news" class="ga-toast" data-ga-feedback aria-live="polite"></div>
+    <section id="end" class="ga-menu" hidden>
+      <div class="seal" aria-hidden="true"></div>
+      <h2></h2>
+      <p data-ga-cause></p>
+      <p class="recap"></p>
+      <div id="tally"></div>
+      <button type="button" class="ga-button" data-primary data-ga-ui="restart" id="restart"></button>
+    </section>
+    <section id="menu" class="ga-menu" hidden>
+      <h2></h2>
+      <button type="button" class="ga-button" id="resume"></button>
+      <button type="button" class="ga-button" id="reset"></button>
+    </section>
+  </main>
+  <script>
+// Game-Anything kernel: turns a pure rules definition into window.__GA__.
+// The random generator lives inside the state, so reset/snapshot/restore are exact for free.
+(function () {
+  function makeKernel(def, makeReset) {
+    let S = null;
+    const listeners = [];
+    let quiet = false;
+    const clone = (x) => JSON.parse(JSON.stringify(x));
+
+    function rand() {
+      S._rng = (S._rng + 0x6d2b79f5) >>> 0;
+      let t = S._rng;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    const tools = {
+      rand,
+      int: (lo, hi) => lo + Math.floor(rand() * (hi - lo + 1)),
+      pick: (arr) => arr[Math.floor(rand() * arr.length)],
+      chance: (p) => rand() < p,
+      log: (text, kind) => { S.log.push({ t: S.turn, text, kind: kind || 'info' }); if (S.log.length > 60) S.log.shift(); },
+    };
+    const emit = (ev, a) => { if (!quiet) listeners.forEach((f) => f(ev, a)); };
+    // A synchronous rules probe can suppress view notifications while it explores a snapshot.
+    function withoutNotifications(run) {
+      const previous = quiet;
+      quiet = true;
+      try { return run(); }
+      finally { quiet = previous; }
+    }
+
+    function resetState(seed, setup, descriptor) {
+      seed = (seed >>> 0) || 1;
+      S = { _rng: Math.imul(seed, 2654435761) >>> 0, seed, turn: 0, log: [] };
+      Object.assign(S, def.init(seed, tools));
+      if (setup) setup(S);
+      emit('reset', descriptor);
+    }
+    function status() { return def.status(S); }
+    function legalActions() { return status() === 'playing' ? def.actions(S) : []; }
+    function find(a) {
+      const id = typeof a === 'string' ? a : a && a.id;
+      return legalActions().find((x) => x.id === id);
+    }
+    function step(a) {
+      const act = find(a);
+      if (!act) return false;
+      def.apply(S, act, tools);
+      S.turn += 1;
+      emit('step', act);
+      return true;
+    }
+    return {
+      def,
+      on: (f) => listeners.push(f),
+      get S() { return S; },
+      api: {
+        version: 1,
+        withoutNotifications,
+        reset: makeReset ? makeReset(resetState) : (seed) => resetState(seed),
+        state: () => clone(S),
+        status,
+        legalActions: () => clone(legalActions()),
+        step,
+        progress: () => Math.max(0, Math.min(1, def.progress(S))),
+        snapshot: () => clone(S),
+        restore: (snap) => { S = clone(snap); emit('restore'); },
+        actionTags: (a) => { const act = find(a); return act && def.tags ? def.tags(S, act) : []; },
+        phase: () => (def.phase ? String(def.phase(S)) : 'all'),
+      },
+    };
+  }
+  window.GAKernel = makeKernel;
+})();
+
+  </script>
+  <script>
+// 小数收银台：人教版五年级上册「小数乘法」。
+// 每张账单给出「数量 × 单价」，玩家在三个金额里选出正确收款额；选错扣时间且不计分。
+// 知识就是判定规则本身：不会小数乘法的玩家无法靠乱点通关。
+(() => {
+  const config = {
+    rounds: 20, browserTier: 2,
+    limits: [15, 12, 11], targets: [5, 9, 13],
+    stationCost: [1, 2, 1], rushCost: 1, rework: 3,
+    family: 'room-management',
+  };
+  const cap = (v, l) => Math.max(0, Math.min(l, v));
+  const wait = { id: 'wait', type: 'wait', idle: true };
+  const clone = (v) => JSON.parse(JSON.stringify(v));
+  const tiers = [0, 1, 2];
+  const stations = [0, 1, 2].map((id) => ({ id: 'station-' + id, type: 'station-' + id }));
+
+  // unit 是单价（角），qty 是数量。收款 = unit × qty 角。
+  const GOODS = [
+    { unit: 8, qty: 3, name: '铅笔' },
+    { unit: 12, qty: 4, name: '橡皮' },
+    { unit: 25, qty: 2, name: '本子' },
+    { unit: 15, qty: 3, name: '贴纸' },
+    { unit: 6, qty: 5, name: '糖果' },
+    { unit: 35, qty: 2, name: '直尺' },
+    { unit: 45, qty: 4, name: '彩笔' },
+    { unit: 9, qty: 6, name: '发夹' },
+    { unit: 7, qty: 8, name: '书签' },
+    { unit: 24, qty: 3, name: '笔记本' },
+  ];
+  const yuan = (jiao) => {
+    const a = Math.floor(jiao / 10), b = jiao % 10;
+    return b ? a + '.' + b : String(a);
+  };
+
+  // 一张账单：正确答案 + 两个典型错误（加法代替乘法、小数点错一位）。
+  // forceSlot 用于开场教学：第一张账单的正确答案固定在第一个按钮。
+  function makeTicket(random, forceSlot) {
+    const g = GOODS[Math.floor(random() * GOODS.length)];
+    const right = g.unit * g.qty;
+    const wrongs = [g.unit + g.qty, g.unit * g.qty * 10].filter((x) => x !== right);
+    const slot = forceSlot === undefined ? Math.floor(random() * 3) : forceSlot;
+    const values = [];
+    let wi = 0;
+    for (let i = 0; i < 3; i++) values.push(i === slot ? right : wrongs[wi++]);
+    return {
+      name: g.name, unit: g.unit, qty: g.qty, right: right, slot: slot,
+      options: values.map(yuan),
+      prompt: g.name + ' ' + g.qty + ' 件，每件 ' + yuan(g.unit) + ' 元，收多少钱？',
+    };
+  }
+
+  const initial = (seed, tier, offset = 0) => ({
+    seed, tier, offset, round: 0, turn: 0, last: '', notice: '', good: 0, bad: 0, events: [],
+  });
+  const result = (S, id, notice, passed) => {
+    S.last = id; S.notice = notice; S.events = [notice]; S.ok = passed;
+    if (['roundLate', 'fightLost', 'notConnected', 'tooWeak', 'overBudget', 'crewMovedOn'].includes(notice)) S.lastFailure = notice;
+  };
+  const tags = (correct) => [correct ? 'K1:follow' : 'K1:violate'];
+
+  function register(game) {
+    const status = (S) => S.round < config.rounds ? 'playing' : S.good >= S.target ? 'won' : 'lost';
+    window.GAME_RULES = {
+      ...game, status, config,
+      init(seed, tools) { return game.start(initial(seed, config.browserTier), tools.rand); },
+      progress(S) { return cap((S.good + game.advantage(S)) / S.target, 1); },
+      env: {
+        observe: game.observe,
+        task({ difficulty }, random) {
+          return { tier: tiers[difficulty], offset: 1 + Math.floor(random() * 31) };
+        },
+        setup(S, task) {
+          let word = (S.seed ^ Math.imul(task.spec.offset, 2654435761)) >>> 0;
+          const random = () => {
+            word = (Math.imul(word, 1664525) + 1013904223) >>> 0;
+            return word / 4294967296;
+          };
+          Object.assign(S, game.start(initial(S.seed, task.spec.tier, task.spec.offset), random));
+        },
+        verify(S) {
+          const outcome = status(S);
+          return {
+            success: outcome === 'won', outcome, score: S.good,
+            metrics: { completed: S.round, successful: S.good, failed: S.bad, target: S.target },
+          };
+        },
+        counterfactual(S) {
+          return [{ ...clone(S), _rng: S._rng ^ 311,
+            future: S.future.map((round) => game.alternate(clone(round))) }];
+        },
+      },
+    };
+  }
+
+  register({
+    start(S, random) {
+      // 一轮一张账单。20 道题里答对 13 道通关；三选一乱点的期望只有 5 道。
+      const queue = [makeTicket(random, S.round === 0 && S.offset === 0 ? 0 : undefined)];
+      const future = Array.from({ length: config.rounds - 1 }, () => [makeTicket(random)]);
+      return {
+        ...S, queue, future, guest: 0, part: 0,
+        time: config.limits[S.tier], target: config.targets[S.tier], served: 0,
+      };
+    },
+    alternate(ticket) {
+      return ticket.map((t) => ({ ...t, right: t.right + 1,
+        options: t.options.map((v, i) => i === 0 ? yuan(Number(v) * 10 + 1) : v) }));
+    },
+    actions: () => [...stations, wait],
+    tags(S, a) {
+      if (a.id === wait.id) return [];
+      const ticket = S.queue[S.guest];
+      return tags(Number(a.id.at(-1)) === ticket.slot);
+    },
+    phase(S) { return S.round === 0 ? 'opening' : S.round < 4 ? 'rush' : 'closing'; },
+    advantage(S) { return S.part * .36 + S.time * .012; },
+    observe(S) {
+      const t = S.queue[S.guest];
+      return {
+        round: S.round, turn: S.turn, good: S.good, bad: S.bad, target: S.target, time: S.time,
+        guest: S.guest, part: S.part, slot: t.slot, name: t.name, unit: t.unit, qty: t.qty,
+        queue: clone(S.queue), options: clone(t.options), prompt: t.prompt,
+      };
+    },
+    apply(S, a) {
+      const ticket = S.queue[S.guest];
+      const right = a.id !== wait.id && Number(a.id.at(-1)) === ticket.slot;
+      S.turn++;
+      S.time -= a.id === wait.id || !right ? config.rework : config.stationCost[Number(a.id.at(-1))];
+      result(S, a.id, a.id === wait.id ? 'timeSpent' : right ? 'workDone' : 'wrongStation', right);
+      if (right) { S.good++; S.served++; result(S, a.id, 'ticketDone', true); }
+      if (S.guest + 1 === S.queue.length || S.time <= 0) {
+        const missed = S.queue.length - S.guest - (right ? 1 : 0);
+        S.bad += missed; S.round++;
+        if (missed) result(S, a.id, 'roundLate', false);
+        if (S.future.length) {
+          S.queue = S.future.shift();
+          S.guest = 0; S.part = 0;
+          S.time = config.limits[S.tier] - Math.min(2, Math.floor(S.round / 3)) * config.rushCost;
+        }
+      } else { S.guest++; }
+    },
+  });
+})();
+
+  </script>
+  <script>
+(() => {
+  // draw.js
+  function poly(c, points, color, stroke, line2 = 1) {
+    c.beginPath();
+    points.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
+    c.closePath();
+    if (color) {
+      c.fillStyle = color;
+      c.fill();
+    }
+    if (stroke) {
+      c.strokeStyle = stroke;
+      c.lineWidth = line2;
+      c.stroke();
+    }
+  }
+  function oval(c, x, y, rx, ry, color) {
+    c.beginPath();
+    c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    c.fillStyle = color;
+    c.fill();
+  }
+  function line(c, points, color, width = 1) {
+    c.beginPath();
+    points.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.lineCap = "round";
+    c.lineJoin = "round";
+    c.stroke();
+  }
+  function rect(c, x, y, w, h, color, radius = 0) {
+    c.beginPath();
+    c.roundRect(x, y, w, h, radius);
+    c.fillStyle = color;
+    c.fill();
+  }
+  function seeded(i) {
+    const n = Math.sin(i * 132.4 + 19.2) * 43758.5453;
+    return n - Math.floor(n);
+  }
+  function backdrop(c, w, h, from, to) {
+    const gradient = c.createLinearGradient(0, 0, 0, h);
+    gradient.addColorStop(0, from);
+    gradient.addColorStop(1, to);
+    c.fillStyle = gradient;
+    c.fillRect(0, 0, w, h);
+  }
+  function sparks(c, x, y, age, color, power = 1) {
+    if (age < 0 || age > 1050) return;
+    c.save();
+    const u = age / 1050;
+    const spread2 = 10 + 100 * (1 - (1 - u) ** 3);
+    c.globalAlpha = 1 - u;
+    for (let i = 0; i < 17; i++) {
+      const a = i / 17 * Math.PI * 2;
+      const d = spread2 * (0.5 + seeded(i) * 0.6) * power;
+      const px = x + Math.cos(a) * d;
+      const py = y + Math.sin(a) * d * 0.53 - 20 * u;
+      line(c, [[px, py], [px + Math.cos(a) * 10, py + Math.sin(a) * 10]], color, 3.5 - 2 * u);
+    }
+    c.restore();
+  }
+
+  // cast.js
+  function createCast(label2, cues, t2, fallback) {
+    const bubble = label2("", { x: 0, y: 0 }, { style: "speech", attrs: { "aria-hidden": "true" } });
+    const portrait = document.createElement("canvas");
+    portrait.width = portrait.height = 25;
+    const speech = document.createElement("span");
+    speech.dataset.gaLifeLine = "";
+    bubble.append(portrait, speech);
+    const cueTurn = ({ speaker, to, line: line2 }) => ({
+      speaker: cues.cast[speaker].actor,
+      to: cues.cast[to]?.actor,
+      line: line2
+    });
+    const opening2 = cues ? [...cues.exchange.opening.map(cueTurn), ...fallback.extra ?? []] : fallback.opening;
+    return ({ S, time, age, width, actors, palette: palette2, status }) => {
+      let cue;
+      const duration = opening2.length > 2 ? 1.02 : 1.45;
+      if (S.turn === 0 && time < opening2.length * duration) {
+        const i = Math.floor(time / duration);
+        cue = { ...opening2[i], key: "opening-" + i, kind: "exchange" };
+      } else if (age < 1550 && S.turn > 0) {
+        const reply = cues?.exchange.replies[S.notice];
+        const matched = fallback.reply?.(S);
+        const mood = S.ok ? "dry" : "warm";
+        const bark = cues?.barks[mood];
+        cue = reply && matched ? cueTurn(reply) : bark ? { speaker: cues.cast[bark.speaker].actor, line: bark[S.ok ? "success" : "failure"] } : fallback.bark;
+        cue = { ...cue, key: "turn-" + S.turn, kind: "bark" };
+      }
+      const actor = cue && actors.find(({ id: id2 }) => id2 === cue.speaker);
+      bubble.hidden = !actor || status !== "playing";
+      if (bubble.hidden) return;
+      const id = cue.key + "-" + cue.line;
+      if (bubble.dataset.gaLifeSpeech !== id) {
+        speech.textContent = t2(cue.line);
+        Object.assign(bubble.dataset, {
+          gaLifeSpeech: id,
+          speaker: actor.id,
+          kind: cue.kind,
+          recipient: cue.to ?? "",
+          exchange: cue.group ?? "first-contact"
+        });
+        const c = portrait.getContext("2d");
+        rect(c, 0, 0, 25, 25, palette2.mid, 4);
+        oval(c, 13, 14, 8, 8, palette2.surface);
+        line(c, [[5, 10], [10, 5], [21, 8]], palette2.ink, 4);
+        oval(c, 16, 13, 1.4, 1.6, palette2.ink);
+      }
+      const half = bubble.offsetWidth / 2;
+      const center = Math.min(width - half - 5, Math.max(half + 5, actor.x));
+      bubble.style.left = Math.round(center) + "px";
+      bubble.style.top = Math.round(actor.y - 4) + "px";
+      bubble.style.setProperty("--tail", Math.round(actor.x - center) + "px");
+    };
+  }
+
+  // art-settings.js
+  var art_settings_default = { "slots": { "symbols": ["\u25D2", "\u2668", "\u25A3"], "clothes": ["#a83e37", "#487064", "#d38436"], "wall": "#dfad89", "props": ["bowl", "oven", "parcels"], "headgear": "cap" }, "pack": "" };
+
+  // scene.js
+  var clock = true;
+  var quotaKey = "quotaRoom";
+  var roundKey = "roomShift";
+  var winKey = "roomWin";
+  var lossKey = "roomMiss";
+  var spread = [0, 1, 2];
+  var art = art_settings_default.slots;
+  function room({ w, h, phone }) {
+    const scale = Math.min(w / (phone ? 585 : 790), h / (phone ? 660 : 640));
+    const cx = w / 2, cy = h * (phone ? 0.565 : 0.61);
+    const P = (x, y, z = 0) => [cx + (x + y * 0.42) * scale, cy + (y * 0.62 - x * 0.08 - z) * scale];
+    return { scale, P, w, h, phone, cx, cy };
+  }
+  var sx = [-221, -24, 171];
+  var sy = [30, 35, 51];
+  var opening = () => "";
+  function view({ S, config: config2, layout: layout2, status, t: t2, locale, tutorial, button: button2, label: label2, stat: stat2, legal, cues }) {
+    const r = room(layout2);
+    if (status !== "playing") {
+      speak = null;
+      return;
+    }
+    const neighbors = [
+      { speaker: "guest-0", to: "guest-1", line: "roomCall", group: "queue" },
+      { speaker: "guest-1", to: "guest-0", line: "roomAnswer", group: "queue" }
+    ];
+    const sharedQueue = [
+      { speaker: "guest-0", to: "guest-1", line: "queueFirst", group: "queue" },
+      { speaker: "guest-1", to: "guest-0", line: "queueReply", group: "queue" }
+    ];
+    speak = createCast(label2, cues, t2, {
+      opening: neighbors,
+      extra: sharedQueue,
+      bark: { speaker: "guest-2", line: "roomNext" },
+      reply: (S2) => S2.turn === 1
+    });
+    const ticket = S.queue[S.guest];
+    const wanted = ticket.slot;
+    const width = layout2.phone ? Math.min(108, layout2.w * 0.277) : Math.min(154, r.scale * 178);
+    const [tx, ty] = r.P(35, -135, 68);
+    label2(
+      ticket.prompt,
+      { x: Math.max(126, Math.min(layout2.w - 126, tx)), y: layout2.phone ? layout2.h * 0.24 : Math.max(140, ty - 90), w: layout2.phone ? 300 : 420 },
+      { style: "order-ticket" }
+    );
+    const meter = stat2(t2("seconds", { time: Math.max(0, S.time * 7) }), {
+      style: "clock",
+      meter: {
+        max: config2.limits[S.tier] * 7,
+        threshold: 14,
+        now: S.time * 7,
+        key: "time",
+        title: t2("seconds", { time: "" }),
+        warn: S.time <= 2 ? "!" : ""
+      }
+    });
+    meter.id = "clock";
+    meter.dataset.gaTurn = "turn";
+    for (const index of spread) {
+      const [x, y] = r.P(sx[index], sy[index] + 77, -13);
+      const id = "station-" + index;
+      if (!legal.has(id)) continue;
+      const prompted = tutorial && wanted === index;
+      const margin = width / 2 + 8;
+      const buttonX = layout2.phone ? Math.max(margin, Math.min(layout2.w - margin, x)) : x;
+      button2(
+        id,
+        ticket.options[index] + " \u5143",
+        { x: buttonX, y: y + (layout2.phone ? 30 : layout2.h < 500 ? 38 : 51), w: width },
+        {
+          symbol: art.symbols[index],
+          hot: prompted,
+          prompt: prompted ? t2(S.turn === 0 ? "first" : "next") : null,
+          style: "station"
+        }
+      );
+    }
+    button2(
+      "wait",
+      t2("waitRoom"),
+      { x: layout2.w - (layout2.phone ? 46 : 72), y: layout2.h - (layout2.phone ? 91 : 55) },
+      { object: false, style: "idle" }
+    );
+    for (const [index, name] of locale.names.entries()) {
+      if (index < S.guest) continue;
+      const [x, y] = r.P(sx[index] - 1, -89 - index * 12, 3);
+      label2(name, { x, y: y + (layout2.phone ? 21 : 30) }, { style: "name " + (S.guest === index ? "current" : "") });
+    }
+    const [nx, ny] = r.P(-12, 3);
+    label2(t2(cues ? "castNell" : "crewName"), { x: nx, y: ny + 23 }, { style: "name" });
+  }
+  function box(c, P, x, y, w, d, z, h, sides) {
+    const a = P(x, y, z + h), b = P(x + w, y, z + h), f = P(x + w, y + d, z + h), e = P(x, y + d, z + h);
+    const lowF = P(x + w, y + d, z), lowE = P(x, y + d, z);
+    poly(c, [b, f, lowF, P(x + w, y, z)], sides[2]);
+    poly(c, [e, f, lowF, lowE], sides[1]);
+    poly(c, [a, b, f, e], sides[0]);
+    line(c, [a, b, f, e, a], sides[3] || sides[2], 1);
+  }
+  function worker(c, x, y, k, index, t2, work, P) {
+    const stride = work ? Math.sin(t2 * 17) : Math.sin(t2 * 7 + index);
+    const rise = Math.abs(stride) * (work ? 5 : 3);
+    oval(c, x, y, 21 * k, 7 * k, P.ink + "38");
+    c.save();
+    c.translate(x, y - rise * k);
+    c.scale(k, k);
+    const shirt = P.pack === "template-default" ? art.clothes[index % art.clothes.length] : [P.accent, P.success, P.mid][index % 3];
+    line(c, [[-7, -23], [-8 + stride * 7, -3]], P.ink, 9);
+    line(c, [[7, -23], [9 - stride * 7, -2]], P.ink, 9);
+    rect(c, -18, -49, 36, 29, shirt, 10);
+    line(c, [[-11, -42], [-21, -24 + stride * 5]], shirt, 8);
+    line(c, [[11, -42], [24, -24 - stride * 7]], shirt, 8);
+    oval(c, -21, -23 + stride * 5, 4, 4, "#edaf82");
+    oval(c, 24, -23 - stride * 7, 4, 4, "#edaf82");
+    rect(c, -11, -41, 22, 20, P.surface, [2, 2, 7, 7]);
+    oval(c, 0, -58, 19, 18, P.ink);
+    oval(c, 1, -54, 16, 14, "#ffd8a7");
+    if (index === 3 && art.headgear === "cap") {
+      oval(c, -4, -75, 15, 8, P.surface);
+      oval(c, 7, -75, 11, 10, P.surface);
+      rect(c, -16, -74, 32, 11, P.surface, 4);
+    } else line(c, [[-14, -62], [-7, -69], [7, -69], [13, -62]], shirt, 6);
+    oval(c, -5, -54, 1.8, 2.5, P.ink);
+    oval(c, 6, -54, 1.8, 2.5, P.ink);
+    line(c, [[-1, -47], [4, -47]], "#a75551", 1.5);
+    c.restore();
+  }
+  function prop(c, x, y, k, i, p, time) {
+    c.save();
+    c.translate(x, y);
+    c.scale(k, k);
+    const slot = art.props[i];
+    if (slot === "bicycle" || slot === "rack") {
+      if (slot === "bicycle") {
+        for (const a of [-34, 32]) {
+          c.beginPath();
+          c.arc(a, -11, 22, 0, 7);
+          c.strokeStyle = p.ink;
+          c.lineWidth = 6;
+          c.stroke();
+          for (let s = 0; s < 8; s++) line(c, [[a, -11], [a + Math.cos(s * 0.785) * 19, -11 + Math.sin(s * 0.785) * 19]], p.mid);
+        }
+        line(c, [[-34, -11], [-20, -49], [8, -11], [-34, -11], [-7, -31], [32, -11], [18, -53], [30, -60]], p.accent, 6);
+        line(c, [[-27, -48], [-10, -48]], p.ink, 7);
+      } else {
+        rect(c, -37, -33, 74, 34, p.mid, 5);
+        for (let n = 0; n < 5; n++) line(c, [[-27 + n * 13, -26], [-27 + n * 13, -10]], p.surface, 5);
+      }
+    } else if (["screen", "ink", "print"].includes(slot)) {
+      poly(c, [[-43, -2], [29, -12], [43, -39], [-23, -30]], p.ink);
+      poly(c, [[-32, -6], [23, -14], [33, -34], [-19, -25]], slot === "ink" ? p.accent : p.surface);
+      for (let j = 0; j < 7; j++) line(c, [[-25 + j * 6, -13], [-13 + j * 6, -24]], p.mid, 2);
+      line(c, [[-15, -23], [23, -28]], slot === "print" ? p.success : p.danger, 6);
+    } else if (slot === "bowl") {
+      oval(c, -1, 0, 43, 15, p.ink);
+      oval(c, -1, -12, 42, 17, p.mid);
+      oval(c, -1, -16, 37, 12, "#f9d887");
+      for (let j = 0; j < 6; j++) oval(c, -27 + j * 11, -15 + Math.sin(j * 2) * 4, 6, 4, "#fff0bc");
+      line(c, [[13, -12], [33, -55]], p.ink, 6);
+    } else if (slot === "oven") {
+      rect(c, -45, -59, 89, 62, p.ink, 10);
+      rect(c, -37, -48, 73, 39, p.danger, 9);
+      rect(c, -31, -42, 62, 28, "#f3a84d", 8);
+      for (let j = 0; j < 8; j++) oval(c, -24 + j * 7, -18, 3, 5 + Math.sin(time * 7 + j) * 3, "#ffe898");
+      rect(c, -19, -55, 39, 4, p.surface, 2);
+    } else {
+      for (let j = 0; j < 3; j++) {
+        rect(c, -39 + j * 14, -22 - j * 7, 47, 23, "#d49051", 2);
+        line(c, [[-34 + j * 14, -14 - j * 7], [-2 + j * 14, -14 - j * 7]], p.surface, 2);
+      }
+    }
+    c.restore();
+  }
+  function shelf(c, P, k, center, p, variation) {
+    const [x, y] = P(center, -186, 87);
+    const a = k * 105;
+    line(c, [[x - a / 2, y], [x + a / 2, y + 6 * k]], p.night, 8 * k);
+    for (let i = 0; i < 5; i++) {
+      const bx = x - a * 0.41 + i * a * 0.2;
+      const height = k * (15 + (i + variation) % 3 * 5);
+      rect(c, bx, y - height, 13 * k, height, i % 2 ? p.accent : p.ground, 2 * k);
+      rect(c, bx + 2 * k, y - height + 5 * k, 9 * k, 4 * k, p.surface, k);
+    }
+  }
+  var speak;
+  function paint(c, { S, layout: layout2, p, time, motion, effect: effect2, age, status }) {
+    const r = room(layout2), { P, scale: k, w, h } = r;
+    backdrop(c, w, h, p.sky, p.mid);
+    const textured = p.pack === "textured-wash";
+    for (let i = 0; i < (textured ? 310 : 120); i++) {
+      const x = seeded(i) * w, y = seeded(i + 330) * h;
+      oval(c, x, y, textured ? 3 + i % 9 * 2 : 1.1, textured ? 2 + i % 5 : 1.1, p.ink + (textured ? "13" : "25"));
+    }
+    const pavement = [[0, h * 0.68], [w * 0.52, h * 0.54], [w, h * 0.63], [w, h * 0.91], [w * 0.32, h * 0.85], [0, h * 0.94]];
+    poly(c, pavement, p.ink + "18");
+    line(c, pavement.slice(0, 3), p.surface + "68", 2);
+    line(c, pavement.slice(3), p.surface + "68", 2);
+    const deck = [[-310, -196], [298, -196], [298, 188], [-310, 188]];
+    const wall = p.pack === "template-default" ? art.wall : p.ground;
+    for (let i = 0; i < 24; i++) {
+      const angle = 0.09 * i - 1;
+      const x = r.cx + Math.cos(angle) * 590 * k, y = r.cy + Math.sin(angle) * 295 * k;
+      oval(c, x, y, (10 + i % 4 * 5) * k, (3 + i % 3) * k, p.night + "35");
+    }
+    const tint = status === "lost" ? p.danger : p.ground;
+    poly(c, deck.map(([x, y]) => P(x, y + 28, -49)), p.ink + "45");
+    box(c, P, -306, -190, 609, 380, -32, 32, [tint, p.night, p.ink, p.ink]);
+    for (let a = 0; a < 11; a++) for (let b = 0; b < 8; b++) {
+      const x = -305 + a * 55, y = -189 + b * 47;
+      poly(
+        c,
+        [P(x, y), P(x + 54, y), P(x + 54, y + 46), P(x, y + 46)],
+        (a + b) % 2 ? p.surface + "24" : p.ink + "16"
+      );
+    }
+    poly(c, [P(-306, -190), P(303, -190), P(303, -190, 183), P(-306, -190, 183)], wall, p.night, 2);
+    poly(c, [P(-306, -190), P(-306, 109), P(-306, 109, 103), P(-306, -190, 183)], p.mid, p.ink, 2);
+    for (let i = 12; i < 160; i += 21) line(c, [P(-305, -190, i), P(303, -190, i)], p.ink + "25");
+    for (const x of [-258, -63, 131]) {
+      const corners = [P(x, -190, 57), P(x + 147, -190, 57), P(x + 147, -190, 152), P(x, -190, 152)];
+      poly(c, corners, p.ink);
+      poly(
+        c,
+        [P(x + 7, -190, 64), P(x + 140, -190, 64), P(x + 140, -190, 145), P(x + 7, -190, 145)],
+        p.surface
+      );
+      for (const bx of [38, 92]) line(c, [P(x + bx, -190, 62), P(x + bx, -190, 148)], p.mid, k * 5);
+      line(c, [P(x, -190, 108), P(x + 146, -190, 108)], p.mid, k * 5);
+      poly(c, [P(x + 9, -189, 132), P(x + 82, -189, 145), P(x + 137, -189, 98), P(x + 137, -189, 73)], "#fff8d55a");
+    }
+    for (const [slot, x] of [-188, 4, 203].entries()) {
+      shelf(c, P, k, x, p, slot);
+      const [wx, wy] = P(x - 5, -163, 172);
+      line(c, [[wx, wy - 18 * k], [wx, wy + 12 * k]], p.ink, 3 * k);
+      poly(c, [
+        [wx - 17 * k, wy + 14 * k],
+        [wx - 8 * k, wy + 2 * k],
+        [wx + 8 * k, wy + 2 * k],
+        [wx + 19 * k, wy + 14 * k]
+      ], p.mid, p.ink, k);
+      oval(c, wx, wy + 14 * k, 18 * k, 5 * k, p.surface);
+    }
+    const entry = [[-306, 54], [-234, 54], [-234, 162], [-306, 162]].map(([x, y]) => P(x, y, 1));
+    poly(c, entry, p.accent, p.ink, k * 2);
+    for (let i = 0; i < 5; i++) {
+      const y = 74 + i * 13;
+      line(c, [P(-300, y, 2), P(-239, y, 2)], p.surface + "85", k);
+    }
+    const guests = spread.map((i) => {
+      const leaving = i < S.guest && S.last === effect2?.id && age < 1e3 && i === S.guest - 1;
+      if (i < S.guest && !leaving) return null;
+      const entering = effect2?.newRound && age < 1120 && i >= S.guest;
+      const u = entering ? Math.max(0, Math.min(1, age / 1e3 - i * 0.04)) : 1;
+      const exit = leaving ? Math.min(age / 950, 1) : 0;
+      const [x, y] = P(sx[i] - (1 - u) * 48 - exit * 86, -89 - i * 12 + exit * 97);
+      const xx = x + (motion ? Math.sin(time * 2 + i) * 5 * k : 0);
+      worker(c, xx, y, k * 1.36, i, time, entering || leaving, p);
+      if (leaving) rect(c, xx + 15 * k, y - 31 * k, 16 * k, 20 * k, p.ground, k);
+      return [xx, y, "guest-" + i, entering || leaving ? "walk" : "idle"];
+    }).filter(Boolean);
+    const dest = Number(effect2?.id.at(-1));
+    const idleX = -32 + Math.sin(time * 2) * 26;
+    const active = Number.isInteger(dest) && dest < 3 && age < 1020;
+    const walk = active ? Math.min(1, Math.max(0, age / 335)) : 0;
+    const [ax, ay] = P(idleX + (active ? (sx[dest] - idleX) * (1 - (1 - walk) ** 2) : 0), 12);
+    worker(c, ax, ay, k * 1.56, 3, time, active, p);
+    for (let i = 0; i < 3; i++) {
+      const x = sx[i], y = sy[i];
+      box(c, P, x - 65, y, 131, 84, 0, 47, [p.surface, p.accent, p.ink, p.ink]);
+      line(c, [P(x - 53, y + 84, 23), P(x + 52, y + 84, 23)], p.surface + "8a", 3 * k);
+      prop(c, ...P(x, y + 34, 48), k, i, p, time);
+      const [cx, cy] = P(x + 50, y + 46, 48);
+      for (let j = 0; j < 3; j++) {
+        rect(c, cx - j * 3 * k, cy - (9 + j * 5) * k, 17 * k, 5 * k, j % 2 ? p.ground : p.surface, 2 * k);
+        line(c, [[cx - j * 3 * k, cy - (6 + j * 5) * k], [cx + (15 - j * 3) * k, cy - (6 + j * 5) * k]], p.ink, k);
+      }
+      const [ex, ey] = P(x - 44, y + 69, 48);
+      rect(c, ex - 8 * k, ey - 9 * k, 20 * k, 10 * k, p.mid, 2 * k);
+      line(c, [[ex - 6 * k, ey - 7 * k], [ex + 8 * k, ey - 7 * k]], p.surface, k);
+    }
+    if (S.notice === "ticketDone" && age < 980) {
+      const [qx, qy] = P(sx[Math.max(0, S.guest - 1)], -78, 58);
+      const flight = Math.sin(Math.PI * Math.min(1, age / 880)) * 62 * k;
+      rect(c, qx - 18 * k, qy - flight, 36 * k, 25 * k, p.ground, 4 * k);
+      line(c, [[qx - 13 * k, qy + 6 * k - flight], [qx + 13 * k, qy + 6 * k - flight]], p.surface, 3 * k);
+      sparks(c, qx, qy - flight, age, p.surface, k);
+    }
+    const mark = /^station-[0-2]$/.test(S.last) ? Number(S.last.at(-1)) : -1;
+    if (mark >= 0) {
+      const [x, y] = P(sx[mark] + 42, sy[mark] + 10, 101);
+      oval(c, x, y, 12 * k, 12 * k, S.ok ? p.success : p.danger);
+      const stroke = S.ok ? [[x - 5 * k, y], [x - k, y + 4 * k], [x + 6 * k, y - 5 * k]] : [[x - 5 * k, y], [x + 5 * k, y]];
+      line(c, stroke, p.surface, 2.4 * k);
+    }
+    if (active) {
+      const [fx, fy] = P(sx[dest], sy[dest] + 35, 92);
+      sparks(c, fx, fy, age, effect2.good ? "#fff3ad" : p.danger, k);
+    }
+    for (let i = 0; i < 12; i++) {
+      const drift = motion ? (time * 20 + i * 29) % 300 : i * 25;
+      oval(c, r.cx + (seeded(i + 20) - 0.5) * 275 * k, r.cy - (164 + drift) * k, (2 + i % 3) * k, (2 + i % 3) * k, p.surface + "a0");
+    }
+    latest = {
+      depth: Object.fromEntries([["origin", P(0, 0)], ["across", P(22, 0)], ["away", P(0, 22)], ["raised", P(0, 0, 22)]].map(([id, [x, y]]) => [id, { x, y }])),
+      actors: [[ax, ay, "crew"], ...guests].map(([x, y, id, pose], i) => ({
+        x,
+        y: y - (i ? 97 : 126) * k,
+        id,
+        role: i ? "npc" : "player",
+        height: (i ? 101 : 132) * k,
+        revision: S.turn,
+        state: i ? pose : age < 230 ? "walk" : age < 650 ? "work" : age < 860 ? "react" : "idle",
+        action: i ? null : effect2?.id
+      }))
+    };
+    latest.depth.mode = "isometric";
+    speak?.({ S, time, age, width: w, actors: latest.actors, palette: p, status });
+  }
+  var latest;
+  window.__GA_LIFE__ = () => latest;
+
+  // sound.js
+  var audio;
+  function playCue(kind, wave) {
+    if (!window.AudioContext) return;
+    audio ?? (audio = new AudioContext());
+    audio.resume().catch(() => {
+    });
+    const notes = kind === "won" ? [392, 523, 659, 784] : kind === "good" ? [523, 659] : [294, 196];
+    for (const [i, hz] of notes.entries()) {
+      const osc = audio.createOscillator();
+      const gain = audio.createGain();
+      const at = audio.currentTime + i * 0.052;
+      osc.type = ["triangle", "sine", "square"].includes(wave) ? wave : "triangle";
+      osc.frequency.value = hz;
+      gain.gain.setValueAtTime(1e-3, at);
+      gain.gain.exponentialRampToValueAtTime(0.075, at + 0.016);
+      gain.gain.exponentialRampToValueAtTime(1e-3, at + 0.15);
+      osc.connect(gain).connect(audio.destination);
+      osc.start(at);
+      osc.stop(at + 0.16);
+      osc.onended = () => {
+        osc.disconnect();
+        gain.disconnect();
+      };
+    }
+  }
+
+  // tutorial.mjs
+  var string = (value) => typeof value === "string" && value.trim().length > 0;
+  var copy = (table, key) => {
+    const value = table && Object.hasOwn(table, key) && table[key];
+    if (!string(value)) throw new TypeError(`Missing tutorial string "${key}"`);
+    return value;
+  };
+  function validateScript(script, table) {
+    if (script?.version !== 1 || !Array.isArray(script.steps)) {
+      throw new TypeError("Expected tutorial version 1 and a steps array");
+    }
+    if (script.steps.length === 0) return;
+    if (!string(script.goal)) throw new TypeError("Tutorial requires a goal key");
+    copy(table, script.goal);
+    for (const key of ["tutorial.skip", "tutorial.replay"]) copy(table, key);
+    for (const [index, step] of script.steps.entries()) {
+      if (!step || ![step.action, step.prompt, step.confirm].every(string) || step.target !== void 0 && !string(step.target)) {
+        throw new TypeError(`Invalid tutorial step at index ${index}`);
+      }
+      copy(table, step.prompt);
+      copy(table, step.confirm);
+    }
+  }
+  function domTarget(root) {
+    return (id) => {
+      const node = root.querySelector(`[data-ga-action="${CSS.escape(id)}"]`);
+      if (!node?.getClientRects().length || node.matches(':disabled, [aria-disabled="true"]') || getComputedStyle(node).visibility !== "visible") return null;
+      return node.getBoundingClientRect();
+    };
+  }
+  function visibleRect(rect2, width, height) {
+    if (!rect2 || ![rect2.left, rect2.top, rect2.right, rect2.bottom].every(Number.isFinite)) return null;
+    const left = Math.max(0, rect2.left), top = Math.max(0, rect2.top);
+    const right = Math.min(width, rect2.right), bottom = Math.min(height, rect2.bottom);
+    return right > left && bottom > top ? { left, top, right, bottom } : null;
+  }
+  function place(node, anchor, keepClear, width, height, preferAbove = false) {
+    const gap = 14, margin = 8;
+    const w = node.offsetWidth, h = node.offsetHeight;
+    const x = (anchor.left + anchor.right - w) / 2;
+    const y = (anchor.top + anchor.bottom - h) / 2;
+    const candidates = [
+      [x, anchor.top - h - gap],
+      [x, anchor.bottom + gap],
+      [anchor.right + gap, y],
+      [anchor.left - w - gap, y]
+    ];
+    let best;
+    for (const [index, [rawX, rawY]] of candidates.entries()) {
+      const left = Math.min(Math.max(margin, rawX), Math.max(margin, width - w - margin));
+      const top = Math.min(Math.max(margin, rawY), Math.max(margin, height - h - margin));
+      const bounds = { left, top, right: left + w, bottom: top + h };
+      const overlap = keepClear.reduce((area, r) => {
+        const dx = Math.max(0, Math.min(bounds.right, r.right) - Math.max(bounds.left, r.left));
+        const dy = Math.max(0, Math.min(bounds.bottom, r.bottom) - Math.max(bounds.top, r.top));
+        return area + dx * dy;
+      }, 0);
+      const centerX = (anchor.left + anchor.right) / 2;
+      const centerY = (anchor.top + anchor.bottom) / 2;
+      const distance = Math.hypot(
+        Math.max(left - centerX, centerX - bounds.right, 0),
+        Math.max(top - centerY, centerY - bounds.bottom, 0)
+      );
+      const sidePenalty = preferAbove && index > 0 ? 100 : 0;
+      const score = overlap * 10 + distance + sidePenalty + Math.hypot(left - rawX, top - rawY) * 0.25;
+      if (!best || score < best.score) best = { bounds, score };
+    }
+    put(node, best.bounds.left, best.bounds.top);
+    return best.bounds;
+  }
+  function put(node, x, y) {
+    const left = `${Math.round(x)}px`;
+    const top = `${Math.round(y)}px`;
+    if (node.style.left !== left) node.style.left = left;
+    if (node.style.top !== top) node.style.top = top;
+  }
+  function createTutorial({ mount = document.body, script, strings, targetFor, onReplay }) {
+    validateScript(script, strings);
+    if (!script.steps.length) return null;
+    const resolveTarget = targetFor ?? domTarget(mount.ownerDocument);
+    const targetId = (step) => step.target ?? step.action;
+    const goalText = script.goal;
+    const steps = script.steps.map((step) => ({ ...step }));
+    if (typeof onReplay !== "function") throw new TypeError("Tutorial replay requires a game reset callback");
+    const doc = mount.ownerDocument;
+    const view2 = doc.defaultView;
+    function element(tag, className, parent) {
+      const node = doc.createElement(tag);
+      node.className = className;
+      parent.append(node);
+      return node;
+    }
+    const layer = element("div", "ga-tutorial", mount);
+    const spot = element("div", "ga-tutorial__spot", layer);
+    spot.setAttribute("aria-hidden", "true");
+    const cue = element("span", "ga-tutorial__cue", spot);
+    const goal = element("p", "ga-tutorial__goal ga-card", layer);
+    goal.dataset.gaGoal = "";
+    const prompt = element("p", "ga-tutorial__prompt ga-tooltip", layer);
+    const confirmation = element("p", "ga-tutorial__confirmed ga-toast", layer);
+    confirmation.dataset.tone = "success";
+    const controls = element("div", "ga-tutorial__controls", layer);
+    const toggle = element("button", "ga-tutorial__toggle ga-button", controls);
+    toggle.type = "button";
+    const live = element("div", "ga-tutorial__live", layer);
+    live.setAttribute("aria-live", "polite");
+    live.setAttribute("aria-atomic", "true");
+    let index = 0;
+    let skipped = false;
+    let disposed = false;
+    let frame2 = 0;
+    let lastTarget = null;
+    let confirmedTarget = null;
+    const current = () => !skipped && steps[index];
+    const previous = () => !skipped && steps[index - 1];
+    function layout2() {
+      const width = view2.innerWidth, height = view2.innerHeight;
+      const active = current(), done = previous();
+      const activeRect = active ? visibleRect(resolveTarget(targetId(active)), width, height) : null;
+      spot.hidden = prompt.hidden = !activeRect;
+      const header = [controls, goal].filter((node) => !node.hidden).map((node) => node.getBoundingClientRect());
+      let promptRect;
+      if (activeRect) {
+        lastTarget = activeRect;
+        const { left, top, right, bottom } = activeRect;
+        put(spot, left, top);
+        const spotWidth = `${Math.round(right - left)}px`;
+        const spotHeight = `${Math.round(bottom - top)}px`;
+        if (spot.style.width !== spotWidth) spot.style.width = spotWidth;
+        if (spot.style.height !== spotHeight) spot.style.height = spotHeight;
+        promptRect = place(prompt, activeRect, [activeRect, ...header], width, height);
+        const useRight = width - right >= 24;
+        const cueSide = useRight ? "right" : "left";
+        if (cue.dataset.side !== cueSide) cue.dataset.side = cueSide;
+      }
+      if (done) {
+        const liveRect = visibleRect(resolveTarget(targetId(done)), width, height);
+        const bounds = liveRect ?? visibleRect(confirmedTarget, width, height);
+        const anchor = bounds ?? { left: width / 2, right: width / 2, top: height * 0.72, bottom: height * 0.72 };
+        place(confirmation, anchor, [activeRect, promptRect, ...header].filter(Boolean), width, height, true);
+      }
+    }
+    function follow() {
+      layout2();
+      frame2 = view2.requestAnimationFrame(follow);
+    }
+    function render() {
+      const active = current(), done = previous();
+      goal.hidden = !active;
+      goal.textContent = copy(strings, goalText);
+      prompt.textContent = active ? copy(strings, active.prompt) : "";
+      if (active) prompt.dataset.gaPrompt = active.action;
+      else delete prompt.dataset.gaPrompt;
+      confirmation.hidden = !done;
+      confirmation.textContent = done ? copy(strings, done.confirm) : "";
+      if (done) confirmation.dataset.gaConfirmed = done.action;
+      else delete confirmation.dataset.gaConfirmed;
+      const controlKey = active ? "tutorial.skip" : "tutorial.replay";
+      toggle.textContent = copy(strings, controlKey);
+      toggle.dataset.tutorialControl = active ? "skip" : "replay";
+      live.textContent = [confirmation.textContent, prompt.textContent].filter(Boolean).join(" ");
+      view2.cancelAnimationFrame(frame2);
+      if (active) follow();
+      else layout2();
+    }
+    function start() {
+      if (disposed) return;
+      index = 0;
+      skipped = false;
+      lastTarget = confirmedTarget = null;
+      render();
+    }
+    function skip() {
+      if (disposed) return;
+      skipped = true;
+      render();
+    }
+    function replay() {
+      if (disposed) return;
+      onReplay();
+      start();
+    }
+    toggle.addEventListener("click", () => current() ? skip() : replay());
+    const relayout = () => layout2();
+    view2.addEventListener("resize", relayout);
+    start();
+    return {
+      actionApplied(id) {
+        const step = current();
+        if (disposed || !step || step.action !== id) return false;
+        confirmedTarget = lastTarget;
+        lastTarget = null;
+        index++;
+        render();
+        return true;
+      },
+      start,
+      skip,
+      replay,
+      setStrings(table) {
+        if (disposed) return;
+        validateScript({ version: 1, goal: goalText, steps }, table);
+        strings = table;
+        render();
+      },
+      destroy() {
+        disposed = true;
+        view2.cancelAnimationFrame(frame2);
+        view2.removeEventListener("resize", relayout);
+        layer.remove();
+      }
+    };
+  }
+
+  // presentation.js
+  var presentation_default = { "tutorial": { "version": 1, "goal": "goal", "steps": [{ "action": "station-0", "prompt": "first", "confirm": "confirm" }, { "action": "station-1", "prompt": "next", "confirm": "openingDone" }] }, "cues": { "template": "room-management", "theme": "corner-bakery", "cast": { "nell": { "role": "Baker and practiced hand", "actor": "crew", "prop": "Mixing bowl", "name": "castNell", "want": "Get the last order out before she locks up.", "tic": { "en": "Says \u2018Hang on\u2019 before getting specific.", "zh-CN": "\u5148\u8BF4\u4E00\u53E5\u300C\u7B49\u7B49\u300D\uFF0C\u518D\u70B9\u51FA\u624B\u91CC\u7684\u6D3B\u3002" } }, "mia": { "role": "Regular and the face of a missed order", "actor": "guest-0", "prop": "First order ticket", "name": "castMia", "want": "Take a hot loaf home for supper.", "tic": { "en": "Starts requests with \u2018Could you\u2026\u2019 even in a rush.", "zh-CN": "\u7740\u6025\u65F6\u4E5F\u4E60\u60EF\u5148\u95EE\u300C\u80FD\u4E0D\u80FD\u2026\u2026\u300D\u3002" } }, "ben": { "role": "Impatient regular and the voice of the shortcut", "actor": "guest-1", "prop": "Second order ticket", "name": "castBen", "want": "Leave with his bread before his bus pulls away.", "tic": { "en": "Ends hurried questions with \u2018now?\u2019", "zh-CN": "\u4E00\u7740\u6025\u5C31\u8FFD\u95EE\u4E00\u53E5\u300C\u73B0\u5728\u884C\u5417\uFF1F\u300D\u3002" } } }, "barks": { "dry": { "speaker": "nell", "success": "barkNellSuccess", "failure": "barkNellFailure", "waiting": "barkNellWaiting", "danger": "barkNellDanger" }, "warm": { "speaker": "mia", "success": "barkMiaSuccess", "failure": "barkMiaFailure", "waiting": "barkMiaWaiting", "danger": "barkMiaDanger" }, "brisk": { "speaker": "ben", "success": "barkBenSuccess", "failure": "barkBenFailure", "waiting": "barkBenWaiting", "danger": "barkBenDanger" } }, "hud": { "opening": "hudTicket", "workDone": "hudFirstStep", "ticketDone": "hudPickedUp", "wrongStation": "hudRework", "timeSpent": "hudWaiting", "roundLate": "hudClosing" }, "exchange": { "opening": [{ "speaker": "ben", "to": "nell", "line": "exchangeBenOven" }, { "speaker": "nell", "to": "ben", "line": "exchangeNellFlour" }], "replies": { "workDone": { "speaker": "nell", "to": "ben", "line": "exchangeNellDough" }, "wrongStation": { "speaker": "ben", "to": "nell", "line": "exchangeBenBowl" } } } } };
+
+  // shell.js
+  var $ = (selector) => document.querySelector(selector);
+  var ui = Object.fromEntries([
+    "stage",
+    "objects",
+    "scenery",
+    "settings",
+    "stats",
+    "news",
+    "end",
+    "menu",
+    "pause",
+    "resume",
+    "reset",
+    "restart",
+    "locale",
+    "sound"
+  ].map((id) => [id, $("#" + id)]));
+  var canvas = $("canvas");
+  var ctx = canvas.getContext("2d", { alpha: false });
+  var kernel = window.GAKernel(window.GAME_RULES);
+  var G = kernel.api;
+  var { config } = kernel.def;
+  var query = new URLSearchParams(location.search);
+  var seed = Number(query.get("seed")) >>> 0 || 1;
+  var dictionary = {};
+  var reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  var fast = query.has("fast");
+  var lang = query.get("lang") === "en" ? "en" : "zh-CN";
+  var paused = false;
+  var sound = false;
+  var dirty = true;
+  var lastTime = 0;
+  var sceneStartedAt = 0;
+  var pauseStartedAt = 0;
+  var pausedFor = 0;
+  var actionTime = -1e4;
+  var effect = null;
+  var acted = false;
+  var layout;
+  var palette;
+  var lastFocus;
+  var wallClock = 0;
+  var guidance;
+  var guideStep = 0;
+  var guidePending = null;
+  var prevGuest;
+  var announcementGuest;
+  var prevRound = 0;
+  window.__GA__ = G;
+  window.__GA_READY__ = false;
+  var t = (key, values = {}) => (dictionary[lang]?.[key] ?? key).replace(/\{\s*(\w+)\s*\}/g, (_, name) => values[name] ?? "");
+  var text = (el, value) => {
+    if (el.textContent !== value) el.textContent = value;
+  };
+  var set = (el, attrs) => {
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, String(value));
+    return el;
+  };
+  var position = (el, { x, y, w }) => {
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    if (w) el.style.width = w + "px";
+    return el;
+  };
+  function item(parent, tag, value, attrs, where) {
+    const el = set(document.createElement(tag), attrs);
+    if (value) el.textContent = value;
+    if (where) position(el, where);
+    parent.append(el);
+    return el;
+  }
+  function act(id) {
+    if (paused || G.status() !== "playing") return;
+    acted = true;
+    const focus = document.activeElement;
+    lastFocus = focus?.matches(":focus-visible") && focus.dataset.gaAction === id;
+    if (!G.step(id)) return;
+    wallClock = 0;
+    if (sound) playCue(kernel.S.ok ? G.status() === "won" ? "won" : "good" : "miss", palette.wave);
+    draw(lastTime);
+  }
+  function button(id, label2, where, opts = {}) {
+    const mark = { "data-ga-action": id, class: "ga-button target " + (opts.style || ""), type: "button" };
+    if (opts.object !== false) mark["data-ga-world-object"] = id;
+    if (opts.hot) mark["data-primary"] = "";
+    if (opts.label) mark["aria-label"] = opts.label;
+    const el = item(ui.objects, "button", "", mark, where);
+    if (opts.symbol) item(el, "span", opts.symbol, { "aria-hidden": "true", class: "symbol" });
+    item(el, "span", label2, {});
+    if (opts.sub) item(el, "span", opts.sub, { class: "action-sub" });
+    el.onclick = () => act(id);
+    return el;
+  }
+  function label(value, where, opts = {}) {
+    return item(ui.scenery, "div", value, { class: "annotation " + (opts.style || ""), ...opts.attrs }, where);
+  }
+  function stat(value, opts = {}) {
+    const el = item(ui.stats, "span", value, { class: "measure " + (opts.style || "") });
+    if (opts.meter) {
+      const { min = 0, max, threshold, now, key, title, warn, deadline, fail = "below" } = opts.meter;
+      set(el, {
+        "data-ga-meter": key,
+        "data-ga-min": min,
+        "data-ga-max": max,
+        "data-ga-threshold": threshold,
+        "data-ga-fail": fail,
+        "data-ga-meter-label": title,
+        "data-ga-level": warn ? "danger" : "ok"
+      });
+      if (deadline) {
+        el.replaceChildren();
+        item(el, "span", title, { "data-ga-meter-label": "" });
+        el.append(value);
+        set(el, { "data-ga-deadline": "round", "data-ga-due": deadline.due, "data-ga-target": deadline.target });
+      }
+      if (warn) item(el, "b", warn, { "data-ga-warning": "" });
+    }
+    return el;
+  }
+  var roles = ["sky", "surface", "ink", "accent", "on-accent", "danger", "success", "mid", "night", "ground"];
+  function size() {
+    const w = innerWidth, h = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    if (layout?.w === w && layout?.h === h && layout?.dpr === dpr) return;
+    const style = getComputedStyle(document.documentElement);
+    palette = Object.fromEntries(roles.map((key) => [key, style.getPropertyValue("--ga-" + key).trim()]));
+    palette.pack = style.getPropertyValue("--ga-pack").trim();
+    palette.wave = style.getPropertyValue("--cue-wave").trim() || "triangle";
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    layout = { w, h, dpr, phone: w < 680 };
+    dirty = true;
+  }
+  function draw(now) {
+    size();
+    if (dirty) {
+      dirty = false;
+      document.documentElement.lang = lang;
+      document.title = t("title");
+      const S = kernel.S;
+      const locale = dictionary[lang];
+      const status = G.status();
+      text($("#mast h1"), t("title"));
+      text($(".goal"), t("goal", S));
+      text(ui.pause, t("pause"));
+      text(ui.locale, t("language"));
+      text(ui.sound, t(sound ? "mute" : "sound"));
+      ui.sound.setAttribute("aria-pressed", String(sound));
+      text($("#menu h2"), t("paused"));
+      text(ui.resume, t("resume"));
+      text(ui.reset, t("restart"));
+      text(ui.restart, t("restart"));
+      ui.objects.replaceChildren();
+      ui.scenery.replaceChildren();
+      ui.stats.replaceChildren();
+      const round = Math.min(S.round + (S.review || S.mode === "reward" ? 0 : 1), config.rounds);
+      const meterName = t(quotaKey);
+      const danger = status === "playing" && S.round === config.rounds - 1 && S.good < S.target;
+      stat(t(roundKey, { round, total: config.rounds }), { style: "round" });
+      stat(t("deadline", { round: config.rounds, good: S.good, target: S.target }), {
+        style: "score",
+        meter: {
+          max: config.rounds * (clock ? 3 : 1),
+          threshold: 0,
+          now: S.good,
+          key: "good",
+          title: meterName,
+          warn: danger && t("dueSoon"),
+          deadline: { due: config.rounds, target: S.target }
+        }
+      });
+      const tutorial = S.turn < 2 && guideStep < 2;
+      view({
+        S,
+        config,
+        layout,
+        status,
+        t,
+        locale,
+        tutorial,
+        button,
+        label,
+        stat,
+        cues: presentation_default.cues,
+        palette,
+        legal: new Set(G.legalActions().map(({ id }) => id))
+      });
+      ui.objects.inert = paused || status !== "playing";
+      ui.end.hidden = status === "playing";
+      ui.menu.hidden = !paused;
+      ui.stage.dataset.status = status;
+      const cue = presentation_default.cues?.hud[S.notice || "opening"];
+      const name = locale.names[announcementGuest ?? S.guest] ?? "";
+      const notice = cue ? t(cue, { name, budget: S.budget, cost: S.lastGrade?.cost }) : S.notice ? t(S.notice) : opening({ S, t, locale });
+      text(ui.news, notice);
+      ui.news.hidden = !notice || status !== "playing";
+      ui.news.dataset.tone = S.notice && !S.ok ? "danger" : S.notice ? "success" : "";
+      const won = status === "won";
+      text($("#end h2"), t(won ? "win" : "loss"));
+      const cause = $("#end [data-ga-cause]");
+      cause.dataset.gaCause = won ? "" : "good";
+      text(cause, won ? t(winKey) : t("lossDeadline", {
+        name: meterName,
+        good: S.good,
+        target: S.target,
+        reason: t(S.lastFailure || lossKey)
+      }));
+      text($("#end .recap"), t(won ? "goalMet" : "goalMissed", S));
+      if (status !== "playing") {
+        const tally = $("#tally");
+        tally.replaceChildren();
+        item(tally, "span", t("finishedCount", S), { class: "measure" });
+        item(tally, "span", t("failedCount", S), { class: "measure" });
+      }
+      if (guidePending === "reset") guidance?.start();
+      else if (guidePending) {
+        if (guidance?.actionApplied(guidePending)) guideStep++;
+      }
+      guidePending = null;
+      if (S.turn > 2 && guideStep < presentation_default.tutorial.steps.length) guidance?.skip();
+      document.body.classList.toggle("past-tutorial", S.turn > 2);
+      if (lastFocus) {
+        const target = ui.objects.querySelector("[data-primary]") || ui.objects.querySelector("button");
+        (target || ui.restart).focus({ preventScroll: true });
+        lastFocus = false;
+      }
+    }
+    const { w, h, dpr } = layout;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    paint(ctx, {
+      S: kernel.S,
+      config,
+      p: palette,
+      layout,
+      locale: dictionary[lang],
+      time: reducedMotion.matches ? 0 : Math.max(0, (paused ? pauseStartedAt : now) - sceneStartedAt - pausedFor) / 1e3,
+      motion: !reducedMotion.matches,
+      status: G.status(),
+      effect,
+      age: reducedMotion.matches ? 1200 : now - actionTime
+    });
+    if (w <= 0 || h <= 0) return;
+    const clock2 = $("#clock");
+    if (clock2 && !fast && acted && !paused) {
+      const seconds = Math.max(0, kernel.S.time * 7 - Math.floor(wallClock / 1e3));
+      text(clock2, t("seconds", { time: seconds }));
+    }
+  }
+  kernel.on((event, action) => {
+    dirty = true;
+    if (event === "reset" || event === "restore") {
+      announcementGuest = prevGuest = kernel.S.guest;
+      prevRound = kernel.S.round;
+      if (event === "reset") {
+        guideStep = 0;
+        guidePending = "reset";
+      }
+      sceneStartedAt = performance.now();
+      pausedFor = 0;
+      effect = null;
+      actionTime = -1e4;
+      wallClock = 0;
+    } else {
+      const S = kernel.S;
+      announcementGuest = prevGuest;
+      prevGuest = S.guest;
+      if (S.ok && presentation_default.tutorial.steps[guideStep]?.action === action.id) guidePending = action.id;
+      effect = { id: action.id, good: S.ok, newRound: S.round !== prevRound };
+      prevRound = S.round;
+      actionTime = performance.now();
+    }
+  });
+  ui.locale.onclick = () => {
+    lang = lang === "en" ? "zh-CN" : "en";
+    query.set("lang", lang);
+    history.replaceState(null, "", "?" + query);
+    guidance?.setStrings(tutorialStrings());
+    dirty = true;
+    draw(lastTime);
+  };
+  ui.sound.onclick = () => {
+    sound = !sound;
+    if (sound) playCue("good", palette.wave);
+    dirty = true;
+  };
+  function pause(next) {
+    if (G.status() !== "playing") return;
+    const now = performance.now();
+    if (next) pauseStartedAt = now;
+    else pausedFor += now - pauseStartedAt;
+    paused = next;
+    dirty = true;
+    draw(lastTime);
+    (paused ? ui.resume : ui.pause).focus();
+  }
+  function restart() {
+    paused = false;
+    acted = false;
+    G.reset(seed);
+    draw(lastTime);
+    ui.objects.querySelector("[data-primary]")?.focus();
+  }
+  ui.pause.onclick = () => pause(true);
+  ui.resume.onclick = () => pause(false);
+  ui.restart.onclick = ui.reset.onclick = restart;
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") pause(!paused);
+  });
+  function frame(now) {
+    const dt = Math.min(now - lastTime, 100);
+    lastTime = now;
+    if (!paused && !document.hidden) {
+      if (!fast && acted && clock && G.status() === "playing") {
+        wallClock += dt;
+        const cost = Math.min(kernel.S.time, config.rework) * 7e3;
+        if (wallClock >= cost) {
+          const round = kernel.S.round;
+          G.step("wait");
+          wallClock = kernel.S.round === round ? wallClock - cost : 0;
+          if (sound) playCue("miss", palette.wave);
+        }
+      }
+    }
+    draw(now);
+    requestAnimationFrame(frame);
+  }
+  function tutorialStrings() {
+    return { ...dictionary[lang], goal: t("goal", kernel.S) };
+  }
+  try {
+    dictionary["en"] = {
+      "pause": "Pause",
+      "resume": "Resume",
+      "restart": "Restart",
+      "sound": "Sound",
+      "mute": "Mute",
+      "language": "Chinese",
+      "win": "You did it",
+      "loss": "Try again",
+      "goalMet": "{good} done. You needed {target}.",
+      "goalMissed": "{good} done. You needed {target}.",
+      "paused": "Paused",
+      "empty": "Ready",
+      "score": "{good}/{target}",
+      "roomShift": "Rush {round}/{total}",
+      "cardShift": "Stop {round}/{total}",
+      "boardShift": "Job {round}/{total}",
+      "seconds": "{time}s",
+      "timeSpent": "Time is running out.",
+      "workDone": "Correct amount.",
+      "ticketDone": "Order paid.",
+      "wrongStation": "Wrong amount. Check quantity \xD7 unit price.",
+      "roundLate": "Time\u2019s up. Unfinished orders left.",
+      "waitRoom": "Wait",
+      "waitCard": "Pass",
+      "waitBoard": "Wait",
+      "order": "{name} \xB7 {first} then {second}",
+      "roomNow": "{action}",
+      "roomMiss": "Time ran out with questions left.",
+      "roomWin": "All questions done for today.",
+      "roomCall": "I\u2019m ready for my order.",
+      "roomAnswer": "Coming right up.",
+      "roomNext": "Next order, please.",
+      "crew": "Crew",
+      "customer": "Customer",
+      "condition": "Crew {hp}",
+      "opponent": "Hazard {enemy}",
+      "relics": "Tools {n}",
+      "deck": "Deck +{n}",
+      "intent": "Next up: {name}",
+      "countered": "Good match.",
+      "hit": "The hazard pushed back.",
+      "fightWon": "Hazard cleared.",
+      "fightLost": "Crew pulled back.",
+      "rewardDone": "Ready to move on.",
+      "pathTaken": "New hazard ahead.",
+      "routeTitle": "Choose a route",
+      "safeRoute": "Main path",
+      "riskyRoute": "Risky path +1 trophy",
+      "rewardTitle": "Pick a reward",
+      "skipReward": "Skip",
+      "lostReward": "Move on",
+      "toolAttack": "Stronger hits",
+      "toolGuard": "Tougher crew",
+      "cardBoost": "Upgrade {name}",
+      "cardStrong": "Counters {name}",
+      "trophies": "Trophies {n}",
+      "cardMiss": "Too many hazards stopped you. Match cards to each move.",
+      "cardWin": "The crew made it through.",
+      "budget": "Used {cost}/{budget}",
+      "moves": "Moves {n}",
+      "test": "Test route",
+      "undo": "Undo",
+      "boardNext": "Next job",
+      "placed": "Piece connected.",
+      "weakPlaced": "That stretch needs a stronger piece.",
+      "removed": "Piece removed.",
+      "newBoard": "New job ready.",
+      "notConnected": "The route stops short.",
+      "tooWeak": "A marked stretch needs a stronger piece.",
+      "overBudget": "The route costs too much.",
+      "networkLive": "The route works.",
+      "crewMovedOn": "Out of moves. The route stops short.",
+      "boardMiss": "Review the red stretches and the budget.",
+      "boardWin": "All jobs signed off.",
+      "piece": "{name}, row {row}, cost {cost}",
+      "stars": "{n} stars",
+      "newRoute": "Connect the two ends.",
+      "boardWeak": "Marked stretch",
+      "boardClear": "Clear stretch",
+      "tutorial.skip": "Hide tips",
+      "tutorial.replay": "Replay opening",
+      "openingDone": "You\u2019re ready for the next one.",
+      "deadline": " \xB7 {good}/{target}",
+      "dueSoon": "Last chance",
+      "quotaRoom": "Orders",
+      "quotaCard": "Trail cleared",
+      "quotaBoard": "Jobs signed off",
+      "lossDeadline": "{name} fell short at {good}/{target}. {reason}",
+      "failedCount": "{bad} missed",
+      "finishedCount": "{good} completed",
+      "runMap": "Trail map",
+      "drawPile": "Draw {n}",
+      "discardPile": "Discard {n}",
+      "energy": "Energy {n}/{max}",
+      "cardImpact": "{n} impact",
+      "cardCost": "{n} energy",
+      "roundThreat": "Threat {n}",
+      "relaysLive": "Power reaches the lamp",
+      "pipesLive": "Water reaches the outlet",
+      "bridgeLive": "Traffic is crossing",
+      "zoneCleared": "Site open",
+      "crewName": "Checkout",
+      "nextArrival": "Next in line",
+      "award": "{n} trophies",
+      "readyCrew": "I\u2019m right behind you.",
+      "queueFirst": "Are you waiting too?",
+      "queueReply": "Just behind you.",
+      "siteReady": "The crew is ready.",
+      "title": "Decimal Checkout",
+      "names": [
+        "Mia",
+        "Ben",
+        "June"
+      ],
+      "objects": [
+        "First amount",
+        "Second amount",
+        "Third amount"
+      ],
+      "goal": "Get {target} amounts right to win.",
+      "first": "Multiply the quantity by the unit price, then tap the amount.",
+      "confirm": "Correct, keep going.",
+      "next": "Next question, keep calculating.",
+      "castNell": "Nell",
+      "castMia": "Mia",
+      "castBen": "Ben",
+      "barkNellSuccess": "Next ticket, please.",
+      "barkNellFailure": "Hang on. Let me see the ticket.",
+      "barkNellWaiting": "Hang on. I\u2019ve got two hands.",
+      "barkNellDanger": "Hang on. How long have we got?",
+      "barkMiaSuccess": "Thank you, perfect!",
+      "barkMiaFailure": "I can come back tomorrow.",
+      "barkMiaWaiting": "Could you tell me when it\u2019s my turn?",
+      "barkMiaDanger": "Could you still fit mine in?",
+      "barkBenSuccess": "Thanks, I am in a hurry!",
+      "barkBenFailure": "Ah. I\u2019ll try again tomorrow.",
+      "barkBenWaiting": "Any chance mine\u2019s ready now?",
+      "barkBenDanger": "Can I still make my bus?",
+      "hudTicket": "{name} is up next.",
+      "hudFirstStep": "{name} got this one right.",
+      "hudPickedUp": "{name} is served.",
+      "hudRework": "This one is still wrong.",
+      "hudWaiting": "The queue is waiting.",
+      "hudClosing": "Time is up with orders left.",
+      "exchangeBenOven": "I worked it out. How much do I owe?",
+      "exchangeNellFlour": "Wait, multiply the price by the count again.",
+      "exchangeNellDough": "Right, that is the amount.",
+      "exchangeBenBowl": "Oops, I added instead of multiplying."
+    };
+    dictionary["zh-CN"] = {
+      "pause": "\u6682\u505C",
+      "resume": "\u7EE7\u7EED",
+      "restart": "\u91CD\u6765",
+      "sound": "\u5F00\u58F0\u97F3",
+      "mute": "\u9759\u97F3",
+      "language": "\u82F1\u6587",
+      "win": "\u6210\u529F\u4E86",
+      "loss": "\u518D\u8BD5\u4E00\u6B21",
+      "goalMet": "\u5DF2\u5B8C\u6210 {good}\uFF0C\u76EE\u6807 {target}\u3002",
+      "goalMissed": "\u5DF2\u5B8C\u6210 {good}\uFF0C\u76EE\u6807 {target}\u3002",
+      "paused": "\u5DF2\u6682\u505C",
+      "empty": "\u51C6\u5907\u5C31\u7EEA",
+      "score": "{good}/{target}",
+      "roomShift": "\u5FD9\u788C\u65F6\u6BB5 {round}/{total}",
+      "cardShift": "\u7B2C {round}/{total} \u7AD9",
+      "boardShift": "\u5DE5\u7A0B {round}/{total}",
+      "seconds": "{time} \u79D2",
+      "timeSpent": "\u65F6\u95F4\u5FEB\u5230\u4E86\u3002",
+      "workDone": "\u6536\u5BF9\u4E86\u3002",
+      "ticketDone": "\u8FD9\u5355\u7ED3\u8D26\u5B8C\u6210\u3002",
+      "wrongStation": "\u6536\u9519\u4E86\u3002\u770B\u6E05\u695A\uFF1A\u6570\u91CF \xD7 \u5355\u4EF7\u3002",
+      "roundLate": "\u65F6\u95F4\u5230\uFF0C\u672A\u5B8C\u6210\u7684\u8BA2\u5355\u5DF2\u7ECF\u53D6\u6D88\u3002",
+      "waitRoom": "\u7B49\u4E00\u7B49",
+      "waitCard": "\u8DF3\u8FC7",
+      "waitBoard": "\u7B49\u4E00\u7B49",
+      "order": "{name} \xB7 \u5148{first}\uFF0C\u518D{second}",
+      "roomNow": "{action}",
+      "roomMiss": "\u65F6\u95F4\u5230\uFF0C\u8FD8\u6709\u9898\u6CA1\u7B54\u5B8C\u3002",
+      "roomWin": "\u4ECA\u5929\u7684\u9898\u90FD\u505A\u5B8C\u4E86\u3002",
+      "roomCall": "\u6211\u7684\u8BA2\u5355\u597D\u4E86\u5417\uFF1F",
+      "roomAnswer": "\u9A6C\u4E0A\u5C31\u597D\u3002",
+      "roomNext": "\u4E0B\u4E00\u4F4D\uFF0C\u8BF7\u3002",
+      "crew": "\u6536\u94F6\u5458",
+      "customer": "\u987E\u5BA2",
+      "condition": "\u961F\u4F0D {hp}",
+      "opponent": "\u969C\u788D {enemy}",
+      "relics": "\u5DE5\u5177 {n}",
+      "deck": "\u724C\u7EC4 +{n}",
+      "intent": "\u63A5\u4E0B\u6765\uFF1A{name}",
+      "countered": "\u5E94\u5BF9\u5F97\u5F53\u3002",
+      "hit": "\u8FD9\u6B21\u6CA1\u6321\u4F4F\u3002",
+      "fightWon": "\u969C\u788D\u6E05\u9664\u4E86\u3002",
+      "fightLost": "\u961F\u4F0D\u64A4\u4E86\u56DE\u6765\u3002",
+      "rewardDone": "\u53EF\u4EE5\u51FA\u53D1\u4E86\u3002",
+      "pathTaken": "\u524D\u9762\u6709\u65B0\u969C\u788D\u3002",
+      "routeTitle": "\u9009\u4E00\u6761\u8DEF",
+      "safeRoute": "\u8D70\u5927\u8DEF",
+      "riskyRoute": "\u8D70\u9669\u8DEF +1 \u5956\u676F",
+      "rewardTitle": "\u9009\u4E00\u9879\u5956\u52B1",
+      "skipReward": "\u8DF3\u8FC7",
+      "lostReward": "\u7EE7\u7EED\u8D70",
+      "toolAttack": "\u589E\u5F3A\u51FA\u51FB",
+      "toolGuard": "\u589E\u5F3A\u9632\u62A4",
+      "cardBoost": "\u5347\u7EA7{ name}",
+      "cardStrong": "\u5E94\u5BF9{name}",
+      "trophies": "\u5956\u676F {n}",
+      "cardMiss": "\u8FD8\u6709\u4E0D\u5C11\u969C\u788D\u6CA1\u8FC7\u3002\u770B\u6E05\u52A8\u5411\u518D\u51FA\u724C\u3002",
+      "cardWin": "\u961F\u4F0D\u987A\u5229\u62B5\u8FBE\u3002",
+      "budget": "\u5DF2\u82B1 {cost}/{budget}",
+      "moves": "\u5269\u4F59 {n} \u6B65",
+      "test": "\u6D4B\u8BD5\u8DEF\u7EBF",
+      "undo": "\u64A4\u9500",
+      "boardNext": "\u4E0B\u4E00\u5904",
+      "placed": "\u8FD9\u4E00\u6BB5\u63A5\u597D\u4E86\u3002",
+      "weakPlaced": "\u8FD9\u4E00\u6BB5\u9700\u8981\u66F4\u7ED3\u5B9E\u7684\u4EF6\u3002",
+      "removed": "\u64A4\u6389\u4E86\u4E00\u6BB5\u3002",
+      "newBoard": "\u65B0\u5DE5\u7A0B\u53EF\u4EE5\u5F00\u5DE5\u3002",
+      "notConnected": "\u8DEF\u7EBF\u8FD8\u6CA1\u63A5\u901A\u3002",
+      "tooWeak": "\u6807\u7EA2\u5904\u9700\u8981\u66F4\u7ED3\u5B9E\u7684\u4EF6\u3002",
+      "overBudget": "\u8D85\u51FA\u9884\u7B97\u3002",
+      "networkLive": "\u8DEF\u7EBF\u63A5\u901A\u4E86\u3002",
+      "crewMovedOn": "\u6B65\u6570\u7528\u5B8C\u4E86\uFF0C\u8DEF\u7EBF\u8FD8\u6CA1\u63A5\u901A\u3002",
+      "boardMiss": "\u7559\u610F\u6807\u7EA2\u5904\u548C\u9884\u7B97\u3002",
+      "boardWin": "\u5DE5\u7A0B\u5168\u90E8\u9A8C\u6536\u3002",
+      "piece": "{name}\uFF0C\u7B2C {row} \u884C\uFF0C\u82B1\u8D39 {cost}",
+      "stars": "{n} \u661F",
+      "newRoute": "\u63A5\u901A\u4E24\u7AEF\u3002",
+      "boardWeak": "\u6807\u8BB0\u8DEF\u6BB5",
+      "boardClear": "\u666E\u901A\u8DEF\u6BB5",
+      "tutorial.skip": "\u9690\u85CF\u63D0\u793A",
+      "tutorial.replay": "\u91CD\u73A9\u5F00\u573A",
+      "openingDone": "\u53EF\u4EE5\u7EE7\u7EED\u4E0B\u4E00\u6B65\u4E86\u3002",
+      "deadline": " \xB7 {good}/{target}",
+      "dueSoon": "\u6700\u540E\u673A\u4F1A",
+      "quotaRoom": "\u8BA2\u5355",
+      "quotaCard": "\u5DF2\u901A\u8FC7\u7AD9\u70B9",
+      "quotaBoard": "\u5DF2\u9A8C\u6536\u5DE5\u7A0B",
+      "lossDeadline": "{name}\u4EC5\u5B8C\u6210 {good}/{target}\u3002{reason}",
+      "failedCount": "\u672A\u5B8C\u6210 {bad}",
+      "finishedCount": "\u5B8C\u6210 {good}",
+      "runMap": "\u8DEF\u7EBF\u56FE",
+      "drawPile": "\u62BD\u724C\u5806 {n}",
+      "discardPile": "\u5F03\u724C\u5806 {n}",
+      "energy": "\u80FD\u91CF {n}/{max}",
+      "cardImpact": "\u6548\u679C {n}",
+      "cardCost": "\u80FD\u91CF {n}",
+      "roundThreat": "\u5A01\u80C1 {n}",
+      "relaysLive": "\u7535\u6D41\u63A5\u901A\u4E86\u8DEF\u706F",
+      "pipesLive": "\u6C34\u5DF2\u6D41\u5230\u51FA\u6C34\u53E3",
+      "bridgeLive": "\u8F66\u8F86\u6B63\u5728\u8FC7\u6865",
+      "zoneCleared": "\u573A\u5730\u5DF2\u5F00\u653E",
+      "crewName": "\u6536\u94F6\u53F0",
+      "nextArrival": "\u4E0B\u4E00\u4F4D",
+      "award": "\u6218\u5229\u54C1 {n}",
+      "readyCrew": "\u6211\u5C31\u5728\u4F60\u540E\u9762\u3002",
+      "queueFirst": "\u4F60\u4E5F\u5728\u7B49\u5417\uFF1F",
+      "queueReply": "\u6211\u6392\u4F60\u540E\u9762\u3002",
+      "siteReady": "\u4EBA\u90FD\u5230\u9F50\u4E86\u3002",
+      "title": "\u5C0F\u6570\u6536\u94F6\u53F0",
+      "names": [
+        "\u7C73\u5A05",
+        "\u672C",
+        "\u5C0F\u541B"
+      ],
+      "objects": [
+        "\u7B2C\u4E00\u4E2A\u91D1\u989D",
+        "\u7B2C\u4E8C\u4E2A\u91D1\u989D",
+        "\u7B2C\u4E09\u4E2A\u91D1\u989D"
+      ],
+      "goal": "\u7B54\u5BF9 {target} \u9053\u9898\u5C31\u80FD\u8FC7\u5173\u3002",
+      "first": "\u6570\u91CF\u4E58\u5355\u4EF7\uFF0C\u9009\u91D1\u989D\u3002",
+      "confirm": "\u6536\u5BF9\u4E86\uFF0C\u7EE7\u7EED\u3002",
+      "next": "\u4E0B\u4E00\u9053\u9898\uFF0C\u63A5\u7740\u7B97\u3002",
+      "castNell": "\u5948\u5C14",
+      "castMia": "\u7C73\u5A05",
+      "castBen": "\u672C",
+      "barkNellSuccess": "\u4E0B\u4E00\u5F20\u5355\u5B50\u7ED9\u6211\u3002",
+      "barkNellFailure": "\u7B49\u7B49\uFF0C\u6211\u770B\u773C\u5355\u5B50\u3002",
+      "barkNellWaiting": "\u7B49\u7B49\uFF0C\u6211\u5C31\u4E24\u53EA\u624B\u3002",
+      "barkNellDanger": "\u7B49\u7B49\uFF0C\u8FD8\u5269\u591A\u4E45\uFF1F",
+      "barkMiaSuccess": "\u8C22\u8C22\u4F60\uFF0C\u6B63\u597D\uFF01",
+      "barkMiaFailure": "\u90A3\u6211\u660E\u5929\u518D\u6765\u3002",
+      "barkMiaWaiting": "\u8F6E\u5230\u6211\u4E86\u80FD\u4E0D\u80FD\u558A\u4E00\u58F0\uFF1F",
+      "barkMiaDanger": "\u80FD\u4E0D\u80FD\u8D76\u4E0A\u6211\u8FD9\u5355\uFF1F",
+      "barkBenSuccess": "\u5BF9\u4E86\uFF0C\u6211\u8D76\u65F6\u95F4\uFF0C\u8C22\u5566\uFF01",
+      "barkBenFailure": "\u5509\uFF0C\u660E\u5929\u518D\u6765\u3002",
+      "barkBenWaiting": "\u73B0\u5728\u80FD\u62FF\u6211\u90A3\u4EFD\u5417\uFF1F",
+      "barkBenDanger": "\u8FD9\u4E0B\u8FD8\u8D76\u5F97\u4E0A\u8F66\u5417\uFF1F",
+      "hudTicket": "\u8F6E\u5230 {name} \u7684\u8D26\u5355\u4E86\u3002",
+      "hudFirstStep": "{name} \u8FD9\u9053\u9898\u7B54\u5BF9\u4E86\u3002",
+      "hudPickedUp": "{name} \u8FD9\u5355\u505A\u597D\u4E86\u3002",
+      "hudRework": "\u8FD9\u9053\u9898\u8FD8\u6CA1\u7B54\u5BF9\u3002",
+      "hudWaiting": "\u540E\u9762\u8FD8\u6709\u4EBA\u5728\u7B49\u3002",
+      "hudClosing": "\u65F6\u95F4\u5230\uFF0C\u8FD8\u6709\u8D26\u5355\u6CA1\u505A\u5B8C\u3002",
+      "exchangeBenOven": "\u8FD9\u9053\u9898\u6211\u7B97\u597D\u4E86\uFF0C\u6536\u591A\u5C11\u94B1\uFF1F",
+      "exchangeNellFlour": "\u522B\u6025\uFF0C\u518D\u7B97\u4E00\u904D\u5355\u4EF7\u4E58\u6570\u91CF\u3002",
+      "exchangeNellDough": "\u7B97\u5BF9\u4E86\uFF0C\u5C31\u662F\u8FD9\u4E2A\u6570\u3002",
+      "exchangeBenBowl": "\u54CE\u5440\uFF0C\u521A\u624D\u52A0\u6210\u52A0\u6CD5\u4E86\u3002"
+    };
+    G.reset(seed);
+    guidance = createTutorial({ script: presentation_default.tutorial, strings: tutorialStrings(), onReplay: restart });
+    draw(0);
+    window.__GA_READY__ = true;
+    requestAnimationFrame(frame);
+  } catch (error) {
+    ui.news.textContent = error.message;
+    throw error;
+  }
+})();
+
+  </script>
+</body>
+</html>
