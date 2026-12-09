@@ -138,9 +138,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 800; }
 .hero-lede {
   max-width: 27rem;
   margin-top: 1.35rem;
-  color: #e0e9dc;
+  color: var(--ink);
   font-size: clamp(.95rem, 1.4vw, 1.07rem);
 }
+.hero .hero-lede { color: #e0e9dc; }
 .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.7rem; }
 
 .button {
