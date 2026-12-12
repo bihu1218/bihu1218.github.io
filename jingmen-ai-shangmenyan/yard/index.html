@@ -87,7 +87,7 @@ details{margin-top:5px;padding:8px 0}.space{margin-top:12px}hr{margin:13px 0}
 #canvas.portrait{height:clamp(380px,113vw,60vh)}.brand+ a{font-size:13px}
 }
 @media(max-width:365px){.brand span{display:none}.tabs button{padding-inline:6px}.actions button{padding-inline:7px;min-width:32px}.steps button{padding-inline:7px}}
-</style>
+#demoBox{font-size:14px;color:#144339;display:flex;gap:11px;align-items:center;justify-content:space-between;background:#e8f0e8;padding:12px 14px;line-height:1.6;border-radius:12px;margin-bottom:8px}#demoBox button{font-size:14px;white-space:nowrap;background:#17483d;border:0;color:#fffaf0;padding:10px 14px;border-radius:8px;min-height:44px}#demoBox[hidden]{display:none}#demoBox b{font-weight:600}#demoBox small{display:block;color:#49635a;font-size:12px} @media(max-width:380px){#demoBox{padding:9px;gap:6px}#demoBox button{padding:8px}#demoBox b{font-size:13px}}</style>
 </head>
 <body>
 <nav><a href="/jingmen-ai-shangmenyan/" class="brand">禾嫲好<span>荆门上门宴</span></a><a href="/jingmen-ai-shangmenyan/">← 返回首页</a></nav>
@@ -111,6 +111,7 @@ details{margin-top:5px;padding:8px 0}.space{margin-top:12px}hr{margin:13px 0}
 <div id="message" role="alert"></div>
 </div>
 <div id="status" aria-live="polite"><strong id="result"></strong><p id="suggest"></p></div>
+<div id="demoBox" hidden><div><b id="demoTitle"></b><small id="demoTip"></small></div><button type="button" id="demoAction">切换方向</button></div>
 <details>
 <summary>怎样拍照、量尺寸和看图？</summary>
 <p>站在院子入口附近，稍微抬高手机，尽量拍全地面四角。选一块平整的长方形空地，从照片远端左角开始，按远左、远右、近右、近左的顺序标记。院宽沿左右方向量，进深从近端量到远端。屏幕方位按平面图和实景方向判断。</p>
@@ -197,7 +198,23 @@ function layout(s){
  const tables=issue?[]:best.tables.sort((a,b)=>a.rank-b.rank).slice(0,Math.min(N,200));
  return {xy,uv,across,deep,stage,blocks,issue,center:best.center,tables,capacity:issue?0:best.tables.length,badScreen,hit:best.hit}
 }
+let suggestedSide=null;
+function demoControl(){
+ const original=!photo&&!cal&&W===16&&D===13&&N===12&&L===2;
+ const example=original&&markers.length===1&&markers[0].type==='pole'&&markers[0].u===.9&&markers[0].v===.25&&side<2;
+ const first=original&&markers.length===0&&side===0;
+ const better=!cal&&N<=200&&suggestedSide!==null;
+ const box=$('demoBox');box.hidden=!(example||first||better);if(box.hidden)return;
+ $('demoTitle').textContent=example?(side===0?'柱子占了一个桌位':'换方向后，多排了一桌'):better?'按上方建议调整布局':'为什么同一个院子会差一桌？';
+ $('demoTip').textContent=example?'示例院子 · 柱子不动，主通道仍为 2 米':better?'保留当前尺寸和标记':'给这个示例院子加一根柱子';
+ $('demoAction').textContent=example?(side===0?'大屏换到右边':'换回原方向'):better?(suggestedSide>=4?'试试不设屏幕':'试试建议方向'):'试加柱子';
+ $('demoAction').onclick=()=>{
+  if(example||better){$('side').value=String(example?1-side:suggestedSide);read(true)}
+  else{markers=[{type:'pole',u:.9,v:.25}];setMode(2)}
+ };
+}
 function update(){
+ suggestedSide=null;
  plan=layout(side);
  const n=plan.tables.length;
  const over=N>200;
@@ -209,9 +226,10 @@ function update(){
  if(n<N){
   let max=n,option=null;
   for(let s=0;s<=5;s++){const alt=layout(s);if(alt.tables.length>max){max=alt.tables.length;option=s}}
+  suggestedSide=option;
   tip=option!==null?('试选「'+$('side').options[Array.from($('side').options).findIndex(o=>+o.value===option)].text+'」，可排 '+max+' 桌。'):(n?'按当前尺寸建议减至 '+n+' 桌，或另选更大场地。':'请核实尺寸，调整屏幕方向或换一块更宽敞的场地。');
  }
- $('suggest').textContent=over?limitText:tip;
+ $('suggest').textContent=over?limitText:tip;demoControl();
  $('size').textContent=W+' × '+D+' 米 · '+(photo?'自家院子':'示例院子');
  $('markcount').textContent=markers.length?markers.length+' 处':'未标记';
  $('undo').disabled=$('clear').disabled=!markers.length||cal;
@@ -527,6 +545,7 @@ $('consult').addEventListener('click',()=>{
 });
 const incoming=new URLSearchParams(location.search).get('tables');
 if(incoming&&/^\d{1,4}$/.test(incoming)&&+incoming>=1){N=+incoming;$('count').value=N}
+if(!incoming&&new URLSearchParams(location.search).get('demo')==='12'){markers=[{type:'pole',u:.9,v:.25}];mode=2}
 new ResizeObserver(schedule).observe(canvas);update();
 </script>
 </body>
