@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://bihu1218.github.io/jingmen-ai-shangmenyan/yard/">
+<title>我家院子能摆几桌？｜禾嫲好 · 荆门上门宴</title>
+<style>
+:root{--paper:#f8f5ed;--pine:#123c33;--gold:#ad854f;--soft:#5d6e65;--rule:#d6d9cc;--song:'Songti SC',STSong,'Noto Serif CJK SC','SimSun',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--pine);font:15px/1.6 system-ui,'PingFang SC','Microsoft YaHei',sans-serif}
+main,nav{width:min(1450px,92%);margin:auto}
+nav,.row,.tools,.tabs,.meta,.steps,.actions,.tip{display:flex;align-items:center;gap:10px}
+nav,.row,.tools,.meta,.tip{justify-content:space-between}
+nav{padding:19px 0;border-bottom:1px solid var(--rule);font-size:14px}
+a{color:inherit;text-decoration:none}
+.brand{font:bold 23px var(--song);letter-spacing:.12em}.brand span{padding-left:16px;font:13px system-ui;letter-spacing:.15em;color:#796441}
+header{margin:29px 0 22px}
+h1,h2,p{margin:0}h1{font:600 clamp(29px,3vw,46px)/1.25 var(--song);letter-spacing:.02em}h2{font:600 22px/1.45 var(--song)}
+p,.note,.meta,details,.tip{font-size:13px;color:var(--soft)}
+header p{font-size:15px;margin-top:8px}
+button,select,input,.cta{font:inherit;color:inherit;border:1px solid #ced4c7;background:#fffdf8;border-radius:7px;min-height:43px;min-width:0;padding:8px 13px}
+button,select,.cta,summary{cursor:pointer}
+button,.cta{white-space:nowrap;font-size:14px;text-align:center;font-weight:550}
+button:hover:not(:disabled),.cta:hover{filter:brightness(.955);border-color:var(--gold)}
+:focus-visible{outline:3px solid #c98938;outline-offset:2px}
+button:disabled{opacity:.48;cursor:default}
+.solid,button[aria-pressed=true]{background:var(--pine);color:#fffdf3;border-color:var(--pine)}
+.plain{padding:0 4px;border:none;background:transparent;color:#77552f;text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,27vw,380px);gap:clamp(20px,2vw,35px);align-items:start}
+section{min-width:0}
+.stage{overflow:hidden;border-radius:16px;border:1px solid #d4d7c8;background:#eeeee4}
+.tools{flex-wrap:wrap;padding:13px 15px 0}
+.tabs{gap:4px}
+.tabs button{border:none;background:transparent;font-weight:550;padding:7px 14px;color:var(--pine)}
+.tabs button[aria-pressed=true]{background:var(--pine);color:white}
+.actions{gap:5px}.actions button{min-width:40px;padding:5px 10px;min-height:39px}
+#canvas{width:100%;height:clamp(395px,54vh,690px);display:block;touch-action:none;cursor:grab}
+#canvas:active{cursor:grabbing}
+.tip{padding:0 20px 14px;gap:6px;flex-wrap:wrap}
+#guide{flex:1;min-width:135px}
+#status{padding:16px 0 8px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 15px}
+#status strong{font:600 25px var(--song)}
+#status.warn{color:#98462e}#status.warn p{color:#8d422a}
+aside{padding:22px 24px;border:1px solid var(--rule);border-radius:16px;background:#fffcf6}
+#load{width:100%;margin:0 0 7px;min-height:47px;font-size:16px}#load svg{vertical-align:-4px;margin-right:9px}
+hr{border:none;border-top:1px solid var(--rule);margin:16px 0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:14px}
+input,select{width:100%;margin-top:5px;background:#fff;font-size:16px}
+.adjust{position:relative}.adjust input{text-align:center;padding-left:36px;padding-right:36px;appearance:textfield;-moz-appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.adjust button{position:absolute;bottom:1px;left:1px;border:none;width:35px;min-height:41px;padding:0;background:transparent;font-size:19px}
+.adjust button:last-child{right:1px;left:auto}
+.space{margin-top:13px}
+#marks,.steps{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#marks button{flex:1;padding:5px 6px}
+.steps{margin:10px 0}.steps>*{flex:1}
+#calbar{background:#fffaf0;padding:10px 15px;border-bottom:1px solid var(--rule)}
+#calbar p{font-size:14px;color:var(--pine)}
+#calbar .steps{margin:7px 0 0}
+#calbar .steps button{padding:6px}
+#photoOptions{margin-top:5px}
+#height{margin:0;display:block;min-height:32px;accent-color:var(--pine)}
+details{border-top:1px solid var(--rule);padding:12px 0 20px;margin-top:10px}
+details p{padding-top:7px;max-width:76ch}
+summary{font-weight:600}
+.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px -6px 0;text-align:center;border-top:1px solid var(--rule);padding-top:12px}
+.contacts a{font-size:14px;font-weight:600;line-height:1.85}
+.contacts a+a{border-left:1px solid var(--rule)}
+.contacts span{display:block;font-size:12px;letter-spacing:-.02em;color:#78552d;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+@media(max-width:360px){.contacts{grid-template-columns:1fr;gap:5px}.contacts a{display:flex;justify-content:space-between;padding-inline:10px}.contacts a+a{border:none}}
+#limit{font-size:13px;margin:10px 0;color:#93421e}
+#message{color:#93421e;font-size:14px}
+#message:not(:empty){padding:10px 14px;border-top:1px solid #e5c3a1;background:#fff5de}
+#output img{width:100%;display:block}dialog{max-width:min(92vw,800px);border:0;border-radius:15px;background:#fffcf6;color:var(--pine)}
+dialog::backdrop{background:#0e2624ba}
+footer{padding:18px 0 30px;font-size:12px;color:var(--soft)}
+@media(max-width:900px){
+main,nav{width:min(94%,730px)}.grid{grid-template-columns:1fr;gap:13px}nav{padding:13px 0}header{margin:21px 0 16px}
+#canvas{height:clamp(275px,69vw,460px)}.brand{font-size:21px}.brand span{font-size:12px;padding-left:7px;letter-spacing:.05em}
+.tools{padding:7px 7px 0;gap:4px}.tabs{gap:2px}.tabs button{padding:6px 9px}.actions{gap:3px}.actions button{padding:4px 9px;min-width:37px}
+aside{padding:16px}header p{font-size:14px}.tip{padding:4px 12px 10px;font-size:12px}#status{padding-top:12px}#status strong{font-size:22px}
+details{margin-top:5px;padding:8px 0}.space{margin-top:12px}hr{margin:13px 0}
+#canvas.portrait{height:clamp(380px,113vw,60vh)}.brand+ a{font-size:13px}
+}
+@media(max-width:365px){.brand span{display:none}.tabs button{padding-inline:6px}.actions button{padding-inline:7px;min-width:32px}.steps button{padding-inline:7px}}
+</style>
+</head>
+<body>
+<nav><a href="/jingmen-ai-shangmenyan/" class="brand">禾嫲好<span>荆门上门宴</span></a><a href="/jingmen-ai-shangmenyan/">← 返回首页</a></nav>
+<main>
+<header><h1>我家院子能摆几桌？</h1><p>拍一张院子全景，量好长宽，看看桌椅、主通道和屏幕怎么摆。</p></header>
+<div class="grid">
+<section>
+<div class="stage" id="stage">
+<div class="tools">
+<div class="tabs" aria-label="切换视图">
+<button id="view3" aria-pressed="true">3D 院子</button>
+<button id="view2">平面图</button>
+<button id="viewP" hidden>实景</button>
+</div>
+<div class="actions" id="camera"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="reset">回正</button></div>
+<button id="calibrate" hidden>调整四角</button>
+</div>
+<div id="calbar" hidden><p id="calhint"></p><div class="steps"><button id="newpoints">重新点选四角</button><button id="done" class="solid">确认四角</button></div></div>
+<canvas id="canvas" aria-label="院子排桌预览，可拖动旋转三维视角，选好标记后点地面" tabindex="0"></canvas>
+<div class="tip"><span id="guide"></span><span id="size"></span></div>
+<div id="message" role="alert"></div>
+</div>
+<div id="status" aria-live="polite"><strong id="result"></strong><p id="suggest"></p></div>
+<details>
+<summary>怎样拍照、量尺寸和看图？</summary>
+<p>站在院子入口附近，稍微抬高手机，尽量拍全地面四角。选一块平整的长方形空地，从照片远端左角开始，按远左、远右、近右、近左的顺序标记。院宽沿左右方向量，进深从近端量到远端。屏幕方位按平面图和实景方向判断。</p>
+<p>每桌按直径 1.8 米、10 把椅子示意，连同座椅及间隔按 3.2 米见方排布。屏幕宽 4 米，沿整边预留 2.2 米。门口按半径 1.2 米、柱子按半径 0.6 米留空，较宽的区域可连续标记。门口允许与主通道相接。</p>
+<p>实景按手动标出的地面做透视投影，桌椅和屏幕高度为估算。3D 院子用相同尺寸和桌位建模，树木、院墙为装饰示意。复杂院形可按规整区域分开试排。</p>
+</details>
+</section>
+<aside>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" hidden>
+<button id="load" class="solid"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h5l1.5-2h5L16 6h5a1 1 0 0 1 1 1v12H2V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="12.5" r="4"/></svg><span id="loadLabel">导入我家院子照片</span></button>
+<p>照片只在本机处理，关闭页面后不会保留。</p>
+<div id="photoOptions" hidden>
+<div class="row"><span class="note">已导入院子照片</span><button class="plain" id="remove">移除照片</button></div>
+<label id="heightLabel">实景中桌椅和屏幕的高度<input type="range" id="height" min="0.35" max="1.65" step="0.05" value="1"></label>
+</div>
+<hr>
+<div class="row"><h2>院子与桌数</h2><button class="plain" id="sample">恢复示例</button></div>
+<div class="fields">
+<label>院宽（米）<input type="number" inputmode="decimal" value="16" id="width" step="0.1" min="2" max="80"></label>
+<label>进深（米）<input type="number" inputmode="decimal" value="13" id="depth" step="0.1" min="2" max="80"></label>
+<div><label for="count">想摆几桌</label><div class="adjust"><button id="less" aria-label="少一桌">−</button><input type="number" inputmode="numeric" value="12" id="count" min="1" max="9999" aria-describedby="limit"><button id="more" aria-label="多一桌">＋</button></div></div>
+<label>主通道宽度<select id="lane"><option value="1.8">1.8 米</option><option value="2" selected>2 米</option><option value="2.4">2.4 米</option><option value="3">3 米</option></select></label>
+</div>
+<p id="limit" role="status" hidden></p>
+<label class="space">屏幕位置<select id="side"><option value="0">远端 · 平面图上方</option><option value="1">右侧 · 平面图右边</option><option value="3">左侧 · 平面图左边</option><option value="2">近端 · 平面图下方</option><option value="4">不用屏幕 · 通道纵向</option><option value="5">不用屏幕 · 通道横向</option></select></label>
+<hr>
+<div class="row"><label>要留空的地方</label><span class="note" id="markcount">未标记</span></div>
+<div id="marks"><button id="door">＋ 门口</button><button id="pole">＋ 柱子</button><button id="undo">撤销</button><button id="clear">清空</button></div>
+<p class="space">选门口或柱子，再点图中的地面。桌位会自动避开标记区域。</p>
+<div class="steps"><button id="save">导出方案图</button><a id="consult" class="cta solid" href="/chonglou-ai-tools/hemahao/?booking=banquet&amp;yard=1">咨询办席</a></div>
+<p>预览仅供参考。桌数、通行、用电和搭建条件须由师傅到场复核。</p>
+<div class="contacts" aria-label="电话订席"><a href="tel:18872449841">锦安<span>18872449841</span></a><a href="tel:13797972512">芳芳<span>13797972512</span></a><a href="tel:15872966565">欢欢<span>15872966565</span></a></div>
+</aside>
+</div>
+<footer>禾嫲好 · 荆门上门宴　院子排桌示意</footer>
+</main>
+<dialog id="output"><div class="row"><p>长按图片可保存，也可以直接下载。</p><button id="close">关闭</button></div><img id="exported" alt="院子排桌方案图"><a class="cta solid" style="display:block" id="download" download="禾嫲好-院子排桌.png">下载图片</a></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('canvas'),ctx=canvas.getContext('2d');
+const pi=Math.PI,tau=pi*2,clamp=(v,a,b)=>Math.min(b,Math.max(v,a)),dist=(x,y)=>Math.hypot(x,y);
+let W=16,D=13,N=12,L=2,side=0,mode=3,yaw=-.43,pitch=.68,zoom=1,photo=null,rect,cal=false,quad=[],pick=-1,markers=[],mark='',drag=null,plan,bw,bh,map,project,scale,screenBox,needFrame=false;
+const initial=()=>[[.23,.38],[.77,.38],[.94,.90],[.06,.90]];
+const alertUser=s=>$('message').textContent=s;
+const sq=(x,y)=>x*x+y*y;
+function cornersOK(){
+ return quad.length===4&&quad.every(([x,y],i)=>{const [u,v]=quad[(i+1)%4],[a,b]=quad[(i+2)%4];return (u-x)*(b-y)-(v-y)*(a-x)>.005})&&quad[0][0]<quad[1][0]&&quad[3][0]<quad[2][0]&&quad[0][1]+quad[1][1]<quad[2][1]+quad[3][1]
+}
+// Projective map from the measured rectangle onto four corners in the photo.
+function homography(q){
+ const [[x,y],[a,b],[c,d],[e,f]]=q,dx=x-a+c-e,dy=y-b+d-f,k=(a-c)*(f-d)-(e-c)*(b-d),
+ g=(dx*(f-d)-dy*(e-c))/k,h=((a-c)*dy-(b-d)*dx)/k,
+ A=a*(g+1)-x,B=e*(h+1)-x,C=b*(g+1)-y,E=f*(h+1)-y;
+ return {at(u,v,z=0){const den=1+g*u+h*v,s=Math.sqrt(Math.abs((A-x*g)*(E-y*h)-(B-x*h)*(C-y*g))/(W*D));return [(A*u+B*v+x)/den,(C*u+E*v+y-z*s*1.28*+$('height').value)/den]},
+ inv(X,Y){const m=A-X*g,n=B-X*h,r=C-Y*g,t=E-Y*h,j=m*t-n*r;return [W*((X-x)*t-(Y-y)*n)/j,D*(m*(Y-y)-r*(X-x))/j]}}
+}
+function layout(s){
+ const rot=s%4,across=rot%2?D:W,deep=rot%2?W:D,stage=s<4?2.2:0,
+ xy=(a,b)=>[[a,b],[W-b,a],[W-a,D-b],[b,D-a]][rot],
+ uv=(x,y)=>[[x,y],[y,W-x],[W-x,D-y],[D-y,x]][rot],
+ blocks=markers.map(m=>({...m,p:uv(m.u*W,m.v*D),r:m.type==='pole'?.6:1.2}));
+ const collides=(m,x,y,w,h)=>sq(m.p[0]-clamp(m.p[0],x,x+w),m.p[1]-clamp(m.p[1],y,y+h))<m.r*m.r-1e-7;
+ const badScreen=stage&&(across<4.4||deep<stage||blocks.some(m=>collides(m,across/2-2.2,0,4.4,stage)));
+ const rows=Math.max(0,Math.floor((deep-stage+.00001)/3.2));
+ let best=null;
+ const options=[across/2];
+ for(let i=1;i<=6;i++)options.push(across/2-.4*i,across/2+.4*i);
+ for(const center of options){
+  if(center<L/2||center>across-L/2||Math.abs(center-across/2)>across*.24)continue;
+  const hit=blocks.some(m=>m.type==='pole'&&collides(m,center-L/2,stage,L,deep-stage));
+  let tables=[];
+  for(const sign of [-1,1]){
+   const room=(sign===1?across-center:center)-L/2,cols=Math.floor((room+.00001)/3.2);
+   for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){
+    const a=center+sign*(L/2+(j+.5)*room/cols),b=stage+(i+.5)*(deep-stage)/rows;
+    if(!blocks.some(m=>collides(m,a-1.52,b-1.52,3.04,3.04)))tables.push({a,b,rank:i*100+j*2+(sign>0?1:0),p:xy(a,b)})
+   }
+  }
+  const score=(hit?-10000:0)+Math.min(tables.length,N,200)*10-Math.abs(center-across/2);
+  if(!best||score>best.score)best={tables,score,center,hit};
+ }
+ if(!best)best={tables:[],center:across/2,hit:true};
+ const issue=badScreen?'屏幕位置不足或被占用':best.hit?'主通道过窄或被柱子挡住':'';
+ const tables=issue?[]:best.tables.sort((a,b)=>a.rank-b.rank).slice(0,Math.min(N,200));
+ return {xy,uv,across,deep,stage,blocks,issue,center:best.center,tables,capacity:issue?0:best.tables.length,badScreen,hit:best.hit}
+}
+function update(){
+ plan=layout(side);
+ const n=plan.tables.length;
+ const over=N>200;
+ const limitText='目标 '+N+' 桌，超出 200 桌演示范围。请联系师傅分区核算。';
+ $('limit').hidden=!over;$('limit').textContent=over?limitText:'';
+ $('status').classList.toggle('warn',n<N);
+ $('result').textContent=plan.issue||('已排 '+n+' 桌'+(n<N&&!over?'，还差 '+(N-n)+' 桌':''));
+ let tip='主通道 '+L+' 米'+(plan.stage?'，屏幕前区预留 2.2 米。':'，不设屏幕。');
+ if(n<N){
+  let max=n,option=null;
+  for(let s=0;s<=5;s++){const alt=layout(s);if(alt.tables.length>max){max=alt.tables.length;option=s}}
+  tip=option!==null?('试选「'+$('side').options[Array.from($('side').options).findIndex(o=>+o.value===option)].text+'」，可排 '+max+' 桌。'):(n?'按当前尺寸建议减至 '+n+' 桌，或另选更大场地。':'请核实尺寸，调整屏幕方向或换一块更宽敞的场地。');
+ }
+ $('suggest').textContent=over?limitText:tip;
+ $('size').textContent=W+' × '+D+' 米 · '+(photo?'自家院子':'示例院子');
+ $('markcount').textContent=markers.length?markers.length+' 处':'未标记';
+ $('undo').disabled=$('clear').disabled=!markers.length||cal;
+ $('pole').disabled=$('door').disabled=cal;
+ $('save').disabled=cal;
+ for(const [id,active] of [['view3',mode===3],['view2',mode===2],['viewP',mode===1],['door',mark==='door'],['pole',mark==='pole']])$(id).setAttribute('aria-pressed',active);
+ $('camera').hidden=mode!==3;$('calibrate').hidden=mode!==1||cal;$('calbar').hidden=!cal;$('photoOptions').hidden=$('viewP').hidden=!photo;
+ $('heightLabel').hidden=mode!==1||cal;$('loadLabel').textContent=photo?'更换院子照片':'导入我家院子照片';
+ $('view2').disabled=$('view3').disabled=cal;$('viewP').disabled=cal;
+ canvas.classList.toggle('portrait',mode===1&&photo.height>photo.width);
+ $('guide').textContent=cal?'让四角尽量贴合空地边缘':mark?'点地面标记'+(mark==='door'?'门口':'柱子')+'，再按按钮退出':mode===3?'拖动旋转 · 滚轮或 ± 缩放':mode===2?'上方为远端 · 数字为桌号':'地面透视示意 · 可调整物件高度';
+ $('calhint').textContent=pick>=0?'第 '+(pick+1)+' 步，共 4 步。点照片中的'+['远端左角','远端右角','近端右角','近端左角'][pick]+'。':'拖动四角框住长方形空地，确认后填入实测院宽和进深。';
+ $('done').disabled=pick>=0||!cornersOK();
+ if(cal&&pick<0&&!cornersOK())alertUser('四角交叉或太靠近，请按远左、远右、近右、近左重新调整。');
+ draw()
+}
+
+function poly(arr,fill,stroke,line=1,close=true){
+ ctx.beginPath();arr.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));if(close)ctx.closePath();
+ if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.stroke()}
+}
+function dot([x,y],r,fill,stroke,line=1){
+ ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.stroke()}
+}
+function txt([x,y],t,color,size,family='system-ui',bold=600){
+ ctx.fillStyle=color;ctx.font=bold+' '+size+'px '+family;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y)
+}
+function ring(x,y,z,r,fill,stroke,steps=20,width=.7){
+ const p=[];for(let a=0;a<steps;a++){const b=tau*a/steps;p.push(project(x+r*Math.cos(b),y+r*Math.sin(b),z))}
+ poly(p,fill,stroke,width)
+}
+function line(a,b,c,w=1){poly([a,b],null,c,w,false)}
+function face(a,b,c,d,fill,stroke){poly([a,b,c,d].map(p=>project(...p)),fill,stroke)}
+function slab(x,y,w,h,z,fill,sides){
+ const p=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+ if(sides)for(let i=0;i<4;i++){const a=p[i],b=p[(i+1)%4];face(a,b,[...b,z],[...a,z],sides)}
+ poly(p.map(v=>project(...v,z)),fill)
+}
+function drawCamera(){
+ const top=mode===2,s=Math.sin(top?0:yaw),c=Math.cos(top?0:yaw),v=top?1:Math.sin(pitch),e=top?0:Math.cos(pitch);
+ const extra=top?0:Math.min(3.5,Math.min(W,D)*.27);
+ scale=(top?1:zoom)*Math.min((bw-42)/(Math.abs(W*c)+Math.abs(D*s)+extra),(bh-44)/(v*(Math.abs(W*s)+Math.abs(D*c)+extra)+e*extra));
+ const cx=bw/2,cy=bh/2+extra*e*scale*.36;
+ project=(x,y,z=0)=>[cx+scale*((x-W/2)*c-(y-D/2)*s),cy+scale*(v*((x-W/2)*s+(y-D/2)*c)-e*z)];
+ map={inv:(X,Y)=>[W/2+((X-cx)*c+(Y-cy)*s/v)/scale,D/2+((Y-cy)*c/v-(X-cx)*s)/scale]};
+}
+function drawPhoto(){
+ const factor=Math.min((bw-8)/photo.width,(bh-8)/photo.height),w=photo.width*factor,h=photo.height*factor;
+ rect={x:(bw-w)/2,y:(bh-h)/2,w,h};
+ ctx.drawImage(photo,rect.x,rect.y,w,h);
+ const q=quad.map(([x,y])=>[rect.x+x*w,rect.y+y*h]);
+ if(cal){
+  const part=pick>=0?q.slice(0,pick):q;
+  if(part.length)poly(part,part.length===4?'#103b3340':null,'#ffe697',2.5,part.length===4);
+  part.forEach((p,i)=>{
+   dot(p,13,'#143b34','#ffedb3',2);txt(p,i+1,'#fff',14);
+   const x=clamp(p[0],27,bw-27),y=clamp(p[1]+(i<2?-26:26),12,bh-12);
+   ctx.fillStyle='#123c33df';ctx.fillRect(x-19,y-10,38,20);txt([x,y],['远左','远右','近右','近左'][i],'#fff',12)
+  });
+  return
+ }
+ map=homography(q);project=(x,y,z=0)=>map.at(x/W,y/D,z);scale=Math.min(w/W,h/D);
+ ctx.beginPath();ctx.rect(rect.x,rect.y,w,h);ctx.clip();
+ poly(q,'#fdf4dc1c','#fff5cd',1.5)
+}
+function drawTable({p:[x,y]},id){
+ const flat=mode===2;
+ if(!flat)ring(x+.11,y+.14,0,1.37,'#392c232b');
+ const chairs=Array.from({length:10},(_,i)=>{const a=i*tau/10;return [x+1.16*Math.cos(a),y+1.16*Math.sin(a),a]});
+ const chair=([u,v,a])=>{
+  const sin=Math.sin(a),cos=Math.cos(a),pt=(d,t,z)=>project(u+d*cos-t*sin,v+d*sin+t*cos,z);
+  if(!flat){for(const t of [-.15,.15])line(pt(.12,t,0),pt(.12,t,.59),'#795331',Math.max(.7,scale*.043))}
+  ring(u,v,.46,.21,'#d4ae71','#8c6b42',9);
+  if(!flat)poly([pt(.16,-.19,.42),pt(.16,.19,.42),pt(.18,.2,.88),pt(.18,-.2,.88)],'#bc8d51','#8b6739',.55);
+  line(pt(.17,-.2,.89),pt(.17,.2,.89),'#f5d494',Math.max(1,scale*.047))
+ };
+ const far=p=>project(p[0],p[1])[1]<project(x,y)[1];
+ chairs.filter(far).forEach(chair);
+ if(!flat){
+  for(let i=0;i<24;i++){
+   const pt=(j,z)=>project(x+.9*Math.cos(tau*j/24),y+.9*Math.sin(tau*j/24),z);
+   poly([pt(i,.13),pt(i+1,.13),pt(i+1,.76),pt(i,.76)],i%2?'#d6c3a7':'#ebd9ba')
+  }
+ }
+ ring(x,y,.76,.91,'#fff8e6','#b38e58',32,1);
+ if(!flat){
+  for(const [u,v] of chairs)ring(x+(u-x)*.61,y+(v-y)*.61,.77,.124,'#f9f5eb','#c3ad86',9,.7);
+  ring(x,y,.78,.44,'#e7d9bc','#bc9358');
+  flower(x,y,.84,.23);
+ }
+ chairs.filter(p=>!far(p)).forEach(chair);
+ if(flat&&scale>=10)txt(project(x,y),id,'#164338',clamp(scale*(id>=100?.75:.9),8,25));
+ else if(flat)ring(x,y,.77,.45,'#a54737')
+}
+function flower(x,y,z,r){
+ ring(x,y,z,r,'#436348');
+ for(let i=0;i<7;i++){
+  const a=i*2.4;
+  dot(project(x+r*.67*Math.cos(a),y+r*.67*Math.sin(a),z+.1+i*.022),Math.max(.8,scale*r*.45),['#b94233','#fbddba','#c95a40'][i%3])
+ }
+}
+function drawTree(x,y,k){
+ const p=project(x,y,0),t=project(x,y,2.5*k);
+ ring(x+.23*k,y+.19*k,0,1.2*k,'#40593220');
+ line(p,t,'#745838',scale*.18*k);
+ for(let i=0;i<5;i++){
+  const a=i*2.41,pt=project(x+.63*k*Math.cos(a),y+.63*k*Math.sin(a),(2+i*.27)*k);
+  line(project(x,y,1.3*k),pt,'#745838',scale*.065*k);
+  const r=scale*k*(.71-i*.027),g=ctx.createRadialGradient(pt[0]-r*.4,pt[1]-r*.5,0,pt[0],pt[1],r);
+  g.addColorStop(0,['#8f9f68','#91a76d','#9eaf7b','#8ca873','#a5b676'][i]);g.addColorStop(1,['#375945','#456653','#587855','#547348','#63805b'][i]);
+  dot(pt,r,g)
+ }
+}
+function drawScreen(){
+ const {xy,across,stage,badScreen}=plan;
+ if(!stage||badScreen)return;
+ const sp=(a,b,z=0)=>project(...xy(across/2+a,b),z);
+ const wall=(w,h,z,b,color,stroke)=>poly([sp(-w,b,z),sp(w,b,z),sp(w,b,z+h),sp(-w,b,z+h)],color,stroke);
+ poly([sp(-2.18,.05,.16),sp(2.18,.05,.16),sp(2.18,1.97,.16),sp(-2.18,1.97,.16)],'#a74534','#803932');
+ for(let i=0;i<2;i++)line(sp(-2.15,1.7+i*.14,.18),sp(2.15,1.7+i*.14,.18),'#e2b478',1.25);
+ if(mode===2){if(scale>=8)txt(sp(0,.93),'屏幕','#fff6d3',clamp(scale*.57,10,18));return}
+ const back=sp(0,1)[1]<sp(0,0)[1];
+ wall(2.08,2.56,.18,.46,'#583a30');wall(2.02,2.46,.23,.47,'#d8ad6d');wall(1.97,2.37,.28,.48,back?'#603e37':'#9b3027');
+ if(!back){
+  wall(1.81,2.1,.41,.49,'#ae3d2f','#ebbc77');
+  const a=sp(0,.52,1.48),b=sp(1,.52,1.48),c=sp(0,.52,.48);
+  ctx.save();ctx.transform(b[0]-a[0],b[1]-a[1],c[0]-a[0],c[1]-a[1],...a);ctx.scale(.01,.01);
+  txt([0,0],'囍','#ffe1a6',152,'SimSun,serif',500);ctx.restore();
+ }
+ for(const s of [-1,1]){
+  const p=xy(across/2+s*1.85,1.35);
+  flower(...p,.43,.33);
+  line(sp(s*1.7,.58,2.7),sp(s*1.7,.58,2.18),'#e8c586',1.1);
+  dot(sp(s*1.7,.58,2.17),Math.max(1,.14*scale),'#f3cf7c')
+ }
+}
+function drawScene(){
+ const {xy,across,deep,stage,center,hit,blocks,tables}=plan;
+ const floor=(a,b,w,h,color,stroke)=>poly([[a,b],[a+w,b],[a+w,b+h],[a,b+h]].map(p=>project(...xy(...p))),color,stroke);
+ if(mode!==1){
+  if(mode===3){
+   ctx.save();ctx.shadowBlur=22;ctx.shadowOffsetY=12;ctx.shadowColor='#21312744';
+   slab(-.15,-.15,W+.3,D+.3,-.32,'#a69980');ctx.restore();
+   slab(-.15,-.15,W+.3,D+.3,0,'#d9d0b9')
+  }
+  slab(0,0,W,D,0,mode===2?'#fcf8ee':'#e7deca');
+  for(let x=0;x<=W;x++)line(project(x,0),project(x,D),'#9585662b',.7);
+  for(let y=0;y<=D;y++)line(project(0,y),project(W,y),'#9585662b',.7);
+  floor(0,0,across,deep,null,'#a39a80')
+ }
+ if(!hit&&deep>stage){
+  floor(center-L/2,stage,L,deep-stage,mode===1?'#9c31269e':'#b34b38');
+  for(let sign of [-1,1])line(project(...xy(center+sign*(L/2-.1),stage)),project(...xy(center+sign*(L/2-.1),deep)),'#eac180',1.3);
+  if(mode===2&&scale>=12)txt(project(...xy(center,(deep+stage)/2)),'主通道','#fff',clamp(scale*.44,9,16));
+ }
+ let order=[];
+ const add=(p,fn)=>order.push([project(...p)[1],fn]);
+ if(mode===3){
+  const k=clamp(Math.min(W,D)/12,.23,1.25);
+  [[-.57,-.08,1.02],[W+.42,.26,.93],[-.66,D*.36,.72],[W+.73,D*.86,.74],[-.5,D*.91,.47],[W*.8,-.56,.68]].forEach(([x,y,m])=>add([x,y],()=>drawTree(x,y,k*m)));
+ }
+ if(stage)add(xy(across/2,.64),drawScreen);
+ tables.forEach((t,i)=>add(t.p,()=>drawTable(t,i+1)));
+ blocks.forEach(m=>{
+  const x=m.u*W,y=m.v*D;
+  ring(x,y,.02,m.r,'#26594961','#214435');
+  add([x,y],()=>{
+   if(m.type==='pole'&&mode!==2){
+    line(project(x,y),project(x,y,2.37),'#48594d',Math.max(3,scale*.32));ring(x,y,2.37,.16,'#c7bda7')
+   }
+  })
+ });
+ order.sort((a,b)=>a[0]-b[0]).forEach(p=>p[1]());
+ for(const m of blocks){
+  const point=project(m.u*W,m.v*D);
+  dot(point,11,'#123c33','#fff7e4');txt(point,m.type==='pole'?'柱':'门','#fff',12)
+ }
+ if(mode===2){
+  txt([bw/2,project(0,0)[1]-12],W+' 米 · 远端','#40584b',12);
+  const [x,y]=project(0,D/2);ctx.save();ctx.translate(x-11,y);ctx.rotate(-pi/2);txt([0,0],D+' 米','#40584b',12);ctx.restore()
+ }
+}
+function draw(){
+ const ratio=Math.min(3,Math.max(window.devicePixelRatio||1,1300/canvas.clientWidth));
+ bw=canvas.clientWidth;bh=canvas.clientHeight;
+ if(!bw||!bh)return;
+ if(canvas.width!==Math.round(bw*ratio)||canvas.height!==Math.round(bh*ratio)){canvas.width=Math.round(bw*ratio);canvas.height=Math.round(bh*ratio)}
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,bw,bh);ctx.save();
+ if(mode===1)drawPhoto();else drawCamera();
+ if(!cal)drawScene();ctx.restore();
+ if(mode===2&&!mark)$('guide').textContent=scale<10?'上方为远端 · 红点为桌位':'上方为远端 · 数字为桌号'
+}
+function schedule(){if(!needFrame){needFrame=true;requestAnimationFrame(()=>{needFrame=false;draw()})}}
+
+function read(force=false){
+ const get=(id,old)=>{
+  let el=$(id),value=+el.value;
+  if(!el.value||value<+el.min||value>+el.max){if(!force)return old;value=el.value?clamp(value,+el.min,+el.max):old}
+  value=id==='count'?Math.round(value):Math.round(value*10)/10;
+  if(force)el.value=value;return value
+ };
+ W=get('width',W);D=get('depth',D);N=get('count',N);side=+$('side').value;L=+$('lane').value;
+ alertUser('');update()
+}
+for(const id of ['width','depth','count','side','lane']){
+ $(id).oninput=()=>read();$(id).onchange=()=>read(true);$(id).onblur=()=>read(true)
+}
+$('height').oninput=draw;
+$('less').onclick=()=>{$('count').value=N-1;read(true)};$('more').onclick=()=>{$('count').value=N+1;read(true)};
+function home(){yaw=-.43;pitch=.68;zoom=1;draw()}
+function magnify(f){zoom=clamp(zoom*f,.6,2.7);schedule()}
+$('plus').onclick=()=>magnify(1.15);$('minus').onclick=()=>magnify(1/1.15);$('reset').onclick=home;
+function setMode(m){mode=m;mark='';alertUser('');update()}
+$('view3').onclick=()=>setMode(3);$('view2').onclick=()=>setMode(2);$('viewP').onclick=()=>setMode(1);
+function resetPhoto(){
+ photo=null;cal=false;pick=-1;quad=[];$('height').value=1;setMode(3)
+}
+$('remove').onclick=resetPhoto;
+$('sample').onclick=()=>{
+ $('width').value=16;$('depth').value=13;$('count').value=12;$('lane').value=2;$('side').value=0;
+ markers=[];resetPhoto();read(true);home()
+};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(f.size>32*1024*1024||!(f.type.match(/^image\/(jpeg|png|webp|heic|heif)$/i)||(!f.type&&/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)))){
+  alertUser('请选择不超过 32 MB 的照片，建议用 JPG 或 PNG。');return
+ }
+ const src=URL.createObjectURL(f),img=new Image();
+ try{
+  $('load').disabled=true;
+  img.src=src;await img.decode();if(!img.width||!img.height)throw Error();
+  photo=img;quad=initial();cal=true;pick=-1;markers=[];$('height').value=1;setMode(1);
+  $('stage').scrollIntoView({block:'nearest'})
+ }catch{alertUser('浏览器无法读取这张照片，请使用 JPG 或 PNG。')}
+ finally{$('load').disabled=false;URL.revokeObjectURL(src)}
+};
+$('calibrate').onclick=()=>{cal=true;pick=-1;setMode(1)};
+$('newpoints').onclick=()=>{pick=0;alertUser('');update()};
+$('done').onclick=()=>{if(cornersOK()&&pick<0){cal=false;alertUser('');update()}};
+for(const id of ['pole','door'])$(id).onclick=()=>{
+ mark=mark===id?'':id;alertUser('');update();
+ if(mark)$('stage').scrollIntoView({block:'nearest'})
+};
+$('undo').onclick=()=>{markers.pop();alertUser('');update()};
+$('clear').onclick=()=>{markers=[];mark='';alertUser('');update()};
+function pointer(e){
+ const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]
+}
+function place([x,y],index){
+ quad[index]=[clamp((x-rect.x)/rect.w,0,1),clamp((y-rect.y)/rect.h,0,1)];
+ alertUser('');update()
+}
+canvas.onpointerdown=e=>{
+ if(drag||e.button!==0)return;
+ const [x,y]=pointer(e);
+ let i=-1;
+ if(cal&&pick<0){
+  let best=33;
+  quad.forEach(([u,v],k)=>{const r=dist(x-rect.x-u*rect.w,y-rect.y-v*rect.h);if(r<best){best=r;i=k}});
+  if(i<0){alertUser('拖动带数字的圆点，或选择「重新点选四角」。');return}
+ }
+ canvas.setPointerCapture(e.pointerId);drag={x,y,i,id:e.pointerId,a:yaw,h:pitch}
+};
+canvas.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const [x,y]=pointer(e);
+ if(cal&&drag.i>=0)place([x,y],drag.i);
+ else if(mode===3&&!mark){yaw=drag.a+(x-drag.x)*.008;pitch=clamp(drag.h+(y-drag.y)*.006,.28,1.46);schedule()}
+};
+canvas.onpointerup=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const [x,y]=pointer(e),old=drag;drag=null;
+ if(cal){
+  if(pick>=0){
+   if(x<rect.x||x>rect.x+rect.w||y<rect.y||y>rect.y+rect.h){alertUser('请点在照片内。');return}
+   let i=pick;pick=pick===3?-1:pick+1;place([x,y],i)
+  }else if(old.i>=0)place([x,y],old.i);
+ }else if(mark&&dist(x-old.x,y-old.y)<18){
+  const [u,v]=map.inv(x,y);
+  if(!(u>=0&&u<=W&&v>=0&&v<=D)){alertUser('请点在院子里面，边缘位置可切到平面图再标记。');return}
+  markers.push({u:u/W,v:v/D,type:mark});alertUser('');update()
+ }
+};
+canvas.onlostpointercapture=canvas.onpointercancel=()=>{drag=null};
+canvas.addEventListener('wheel',e=>{if(mode===3){e.preventDefault();magnify(e.deltaY>0?.92:1.08)}},{passive:false});
+canvas.onkeydown=e=>{
+ if(mode!==3)return;
+ if(e.key==='ArrowLeft')yaw-=.13;else if(e.key==='ArrowRight')yaw+=.13;
+ else if(e.key==='ArrowUp')pitch=clamp(pitch+.07,.28,1.46);else if(e.key==='ArrowDown')pitch=clamp(pitch-.07,.28,1.46);else return;
+ e.preventDefault();draw()
+};
+$('save').onclick=()=>{
+ read(true);
+ const out=document.createElement('canvas'),c=out.getContext('2d'),w=out.width=1600,h=Math.round(w*bh/bw),name=['','实景叠加','平面图','3D 院子'][mode];
+ out.height=h+365;c.fillStyle='#f8f5ed';c.fillRect(0,0,w,out.height);
+ c.fillStyle='#123c33';c.font='bold 54px SimSun,serif';c.fillText('禾嫲好 · 荆门上门宴',62,87);
+ c.font='36px system-ui';c.textAlign='right';c.fillText(name+'　'+W+' × '+D+' 米',w-62,87);
+ c.fillStyle='#eeeee4';c.fillRect(0,135,w,h);c.drawImage(canvas,0,135,w,h);
+ c.textAlign='left';c.fillStyle='#123c33';c.font='bold 40px system-ui';c.fillText('预计 '+N+' 桌　已排 '+plan.tables.length+' 桌　｜　主通道 '+L+' 米　｜　'+$('side').selectedOptions[0].text,58,h+215,w-116);
+ c.font='32px system-ui';c.fillText((plan.issue||$('suggest').textContent)+'　标记留空 '+markers.length+' 处。',58,h+273,w-116);
+ c.fillStyle='#58665e';c.font='28px system-ui';c.fillText('方案仅供参考。每桌按 3.2 米见方试排，桌数、通行及搭建条件需到场复核。',58,h+323);
+ const png=out.toDataURL('image/png');$('download').href=$('exported').src=png;
+ $('output').showModal()
+};
+$('close').onclick=()=>$('output').close();
+$('output').onclose=()=>{$('exported').removeAttribute('src');$('download').removeAttribute('href')};
+$('consult').addEventListener('click',()=>{
+ read(true);
+ const result=cal?'照片四角尚未确认，仅按输入尺寸试排':photo?'已在本地校准照片':'未使用照片，按页面尺寸试排';
+ const q=['我想咨询荆门上门宴，计划办 '+N+' 桌。',result+'，院宽 '+W+' 米，进深 '+D+' 米。','当前初排 '+plan.tables.length+' 桌，主通道 '+L+' 米。','屏幕设置为「'+$('side').selectedOptions[0].text+'」，预留门口 '+markers.filter(m=>m.type==='door').length+' 处、柱子 '+markers.filter(m=>m.type==='pole').length+' 处。',plan.issue?plan.issue+'。':'',N>200?'需求超出 200 桌演示范围。':'','请帮忙复核现场布置和费用。'].join('').slice(0,450);
+ try{sessionStorage.setItem('hmhYard',JSON.stringify({num:N,q,at:Date.now()}))}catch{}
+});
+const incoming=new URLSearchParams(location.search).get('tables');
+if(incoming&&/^\d{1,4}$/.test(incoming)&&+incoming>=1){N=+incoming;$('count').value=N}
+new ResizeObserver(schedule).observe(canvas);update();
+</script>
+</body>
+</html>
