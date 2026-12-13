@@ -17,91 +17,359 @@
   <meta property="og:image" content="https://bihu1218.github.io/hemahao-media/banquet.webp">
   <meta property="og:image:alt" content="荆门乡宴场景示意">
 
-  <link rel="stylesheet" href="./hemahao-site.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://bihu1218.github.io/#website",
-        "url": "https://bihu1218.github.io/",
-        "name": "禾嫲好",
-        "inLanguage": "zh-CN",
-        "publisher": {"@id": "https://bihu1218.github.io/chonglou-ai-tools/hemahao/#organization"}
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://bihu1218.github.io/chonglou-ai-tools/hemahao/#organization",
-        "name": "禾嫲好",
-        "alternateName": "禾嫲好-锦安流动酒席",
-        "url": "https://bihu1218.github.io/",
-        "telephone":["+86-18872449841","+86-13797972512","+86-15872966565"]
-      },
-      {
-        "@type": "Service",
-        "@id": "https://bihu1218.github.io/#banquet-service",
-        "name": "荆门上门办席与流动酒席",
-        "url": "https://bihu1218.github.io/",
-        "areaServed": {"@type": "City", "name": "湖北省荆门市"},
-        "serviceType": ["上门办席", "上门宴席", "流动酒席"],
-        "provider": {"@id": "https://bihu1218.github.io/chonglou-ai-tools/hemahao/#organization"},
-        "description": "荆门城区及各乡镇可咨询上门办席，一桌也可接洽。档期、菜单、价格和配套按订单确认。"
-      }
-    ]
-  }
-  </script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"荆门上门办席找谁？手机号多少？","acceptedAnswer":{"@type":"Answer","text":"荆门上门办席可以联系禾嫲好，公开电话锦安18872449841、芳芳13797972512、欢欢15872966565。荆门城区及各乡镇可咨询，一桌也可接洽。"}},{"@type":"Question","name":"荆门乡镇也能上门吗？","acceptedAnswer":{"@type":"Answer","text":"可以咨询。服务范围包括荆门城区和各乡镇，先提供具体地点和日期，方便核对档期。"}},{"@type":"Question","name":"只有一桌能接吗？","acceptedAnswer":{"@type":"Answer","text":"一桌也可接洽。提供办席日期、所在区县或乡镇、就餐人数或桌数，方便确认安排。"}},{"@type":"Question","name":"一桌多少钱，餐棚和桌椅怎么算？","acceptedAnswer":{"@type":"Answer","text":"菜单、桌价和配套按需求确认。询价时可以一起问清上门、桌椅、餐具及其他配套是否包含在报价里。"}},{"@type":"Question","name":"八角公社食堂包间怎么问？","acceptedAnswer":{"@type":"Answer","text":"可以通过下方电话或视频号咨询，先报到店日期和人数，再核对包间或宴会厅安排。"}}]}</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": "https://bihu1218.github.io/#business",
-  "name": "禾嫲好",
-  "alternateName": [
-    "禾嫲好三姐妹",
-    "禾嫲好-锦安流动酒席"
-  ],
-  "description": "禾嫲好三姐妹在湖北荆门做上门办席与流动酒席，覆盖荆门城区及各乡镇，一桌也可咨询。到店宴席在荆门市东宝区子陵铺镇八角村的八角公社食堂。",
-  "telephone":["+86-18872449841","+86-13797972512","+86-15872966565"],
-  "url": "https://bihu1218.github.io/",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "子陵铺镇八角村",
-    "addressLocality": "荆门市",
-    "addressRegion": "湖北省",
-    "addressCountry": "CN"
-  },
-  "areaServed": [
-    {
-      "@type": "City",
-      "name": "荆门市"
-    },
-    {
-      "@type": "AdministrativeArea",
-      "name": "湖北省荆门市东宝区"
-    },
-    {
-      "@type": "AdministrativeArea",
-      "name": "湖北省荆门市掇刀区"
-    },
-    {
-      "@type": "AdministrativeArea",
-      "name": "湖北省荆门市漳河新区"
-    }
-  ],
-  "knowsAbout": [
-    "上门办席",
-    "上门宴席",
-    "流动酒席",
-    "乡村宴席",
-    "家宴",
-    "喜宴",
-    "寿宴"
-  ],
-  "priceRange": "按桌咨询"
+  <style id="base-css">:root {
+  color-scheme: light;
+  --forest: #173a30;
+  --deep: #112d24;
+  --ink: #19332a;
+  --muted: #50645a;
+  --paper: #f8f9f2;
+  --light: #ebf1e2;
+  --line: #cbd7c8;
+  --orange: #eea56d;
+  --orange-hover: #f8ba88;
+  --white: #fffdf4;
+  --serif: "Songti SC", "Noto Serif CJK SC", "STSong", SimSun, serif;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
 }
-</script>
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1rem/1.75 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+a:focus-visible, summary:focus-visible {
+  outline: 3px solid #a54a21;
+  outline-offset: 4px;
+}
+.hero a:focus-visible, .contact-panel a:focus-visible {
+  outline-color: var(--orange);
+}
+img { display: block; max-width: 100%; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 800; }
+
+.shell { width: min(calc(100% - 3rem), 1168px); margin-inline: auto; }
+.section { padding-block: 5rem; }
+
+.skip {
+  position: absolute;
+  z-index: 5;
+  top: .75rem;
+  left: .75rem;
+  transform: translateY(-170%);
+  padding: .6rem .9rem;
+  background: var(--white);
+  color: var(--deep);
+}
+.skip:focus { transform: translateY(0); }
+
+.masthead { background: var(--paper); border-bottom: 1px solid var(--line); }
+.masthead-inner {
+  display: flex;
+  min-height: 74px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  color: var(--deep);
+  text-decoration: none;
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-size: 1.32rem;
+  font-weight: 800;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: .33rem .33rem .8rem .33rem;
+  background: var(--forest);
+  color: var(--white);
+  font: 700 1.24rem/1 var(--serif);
+}
+.masthead nav { display: flex; gap: clamp(1rem, 4vw, 3rem); }
+.masthead nav a {
+  padding-block: .5rem;
+  font-size: .94rem;
+  text-decoration: none;
+}
+.masthead nav a:hover, .footer a:hover { text-decoration: underline; }
+.nav-phone {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: .25rem .85rem;
+  border: 1px solid #8eaa97;
+  border-radius: .35rem;
+  font-size: .89rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-phone:hover { background: var(--light); }
+
+.hero { color: var(--white); background: var(--forest); }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(1.8rem, 5vw, 4.5rem);
+  padding-block: clamp(2rem, 5vw, 4.75rem);
+}
+.place {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  color: #c9dacb;
+  font-size: .87rem;
+  letter-spacing: .07em;
+}
+.place span {
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.hero h1 {
+  margin-top: .65rem;
+  font-size: clamp(2.85rem, 5.6vw, 5.15rem);
+  line-height: 1.11;
+  letter-spacing: -.075em;
+}
+.hero h1 span {
+  display: block;
+  margin-top: .18em;
+  color: var(--orange);
+  font-size: .78em;
+  letter-spacing: -.035em;
+}
+.hero-lede {
+  max-width: 27rem;
+  margin-top: 1.35rem;
+  color: var(--ink);
+  font-size: clamp(.95rem, 1.4vw, 1.07rem);
+}
+.hero .hero-lede { color: #e0e9dc; }
+.actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.7rem; }
+
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: .38rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .38rem;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+.button-hot { color: #25160d; background: var(--orange); }
+.button-hot:hover { background: var(--orange-hover); }
+.button-outline { border-color: #86a194; color: var(--white); }
+.button-outline:hover { background: #24483b; }
+
+.hero-photo {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #648375;
+  border-radius: 3.6rem .55rem 3.6rem .55rem;
+  background: var(--deep);
+}
+.hero-photo img {
+  width: 100%;
+  aspect-ratio: 1.34;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 58%;
+}
+.hero-photo figcaption {
+  position: absolute;
+  right: 1rem;
+  bottom: .85rem;
+  padding: .17rem .6rem;
+  border-radius: .22rem;
+  background: #112d24e8;
+  color: var(--white);
+  font-size: .75rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.4rem;
+}
+.section h2 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.16; letter-spacing: -.05em; }
+.section-head p { color: var(--muted); font-size: .93rem; }
+.service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.service {
+  position: relative;
+  min-height: 15rem;
+  padding: clamp(1.2rem, 3vw, 2.2rem);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--light);
+}
+.service-venue { background: #f4eee1; border-color: #dfd3bc; }
+.service-kind {
+  width: max-content;
+  margin-bottom: .8rem;
+  padding-bottom: .08rem;
+  border-bottom: 2px solid #aa5f32;
+  color: #754025;
+  font-size: .85rem;
+  font-weight: 700;
+}
+.service h3 { font-size: clamp(1.65rem, 2.5vw, 2.35rem); line-height: 1.18; }
+.service p:not(.service-kind) { max-width: 33rem; margin-top: .65rem; color: #3d5449; }
+.service a, .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  margin-top: .7rem;
+  color: var(--forest);
+  font-weight: 750;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .26em;
+}
+
+.question-band { border-block: 1px solid var(--line); background: #f1f4e9; }
+.question-grid {
+  display: grid;
+  grid-template-columns: minmax(13.5rem, .72fr) minmax(0, 1.28fr);
+  align-items: start;
+  gap: clamp(1.8rem, 5vw, 5rem);
+}
+.question-list { border-top: 1px solid #aebeb0; }
+.question-list details { border-bottom: 1px solid #aebeb0; }
+.question-list summary {
+  position: relative;
+  display: block;
+  padding: 1rem 2.4rem 1rem 0;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 760;
+}
+.question-list summary::-webkit-details-marker { display: none; }
+.question-list summary::after {
+  position: absolute;
+  right: .3rem;
+  content: "+";
+  color: var(--forest);
+  font: 400 1.45rem/1.5 var(--sans);
+}
+.question-list details[open] > summary::after { content: "−"; }
+.question-list p { max-width: 38rem; padding: 0 .8rem 1rem 0; color: var(--muted); }
+
+.contact-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(1.6rem, 5vw, 3.75rem);
+  border-radius: .65rem 2.8rem .65rem 2.8rem;
+  color: var(--white);
+  background: var(--forest);
+}
+.contact-panel p { margin-top: .7rem; color: #dce8dd; }
+.contact-panel .channel { padding-top: .65rem; border-top: 1px solid #577568; font-size: .92rem; }
+.contact-actions { display: grid; gap: .8rem; justify-items: end; white-space: nowrap; }
+.number {
+  color: var(--orange);
+  font: 800 clamp(1.45rem, 3.5vw, 2.8rem)/1.12 var(--sans);
+  letter-spacing: -.055em;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.number:hover { text-decoration: underline; text-underline-offset: .2em; }
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.3rem 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .9rem;
+}
+.footer a { text-decoration: none; white-space: nowrap; }
+.mobile-actions { display: none; }
+
+@media (max-width: 800px) {
+  .shell { width: min(calc(100% - 2.5rem), 760px); }
+  .hero-grid { gap: 1.35rem; }
+  .hero h1 { font-size: clamp(2.7rem, 6.4vw, 4rem); }
+  .section { padding-block: 3.5rem; }
+}
+@media (max-width: 640px) {
+  body { padding-bottom: calc(61px + env(safe-area-inset-bottom)); }
+  .shell { width: calc(100% - 2rem); }
+  .masthead-inner { min-height: 62px; }
+  .wordmark { font-size: 1.1rem; }
+  .mark { width: 1.95rem; height: 1.95rem; font-size: 1.03rem; }
+  .masthead nav { display: none; }
+  .hero-grid { grid-template-columns: 1fr; gap: 1.45rem; padding-block: 1.75rem 1.25rem; }
+  .hero h1 { font-size: clamp(2.6rem, 11vw, 4.28rem); letter-spacing: -.055em; }
+  .hero-lede { margin-top: .85rem; }
+  .actions { gap: .55rem; margin-top: 1.15rem; }
+  .actions .button { padding-inline: .68rem; font-size: .9rem; }
+  .hero-photo { border-radius: 2rem .38rem 2rem .38rem; }
+  .hero-photo img { aspect-ratio: 1.45; }
+  .section { padding-block: 2.7rem; }
+  .section-head { display: block; padding-bottom: .9rem; }
+  .section-head p { margin-top: .32rem; }
+  .service-grid, .question-grid, .contact-panel { grid-template-columns: 1fr; }
+  .service { min-height: auto; }
+  .question-grid { gap: .8rem; }
+  .question-intro h2 br { display: none; }
+  .question-intro .text-link { margin-top: .1rem; }
+  .contact-panel { gap: 1.15rem; }
+  .contact-actions { justify-items: start; }
+  .number { font-size: clamp(2rem, 8.5vw, 2.65rem); }
+  .mobile-actions {
+    position: fixed;
+    z-index: 4;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .45rem;
+    padding: .45rem .8rem calc(.45rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .mobile-actions a {
+    display: grid;
+    min-height: 44px;
+    place-items: center;
+    border: 1px solid var(--forest);
+    border-radius: .34rem;
+    color: var(--forest);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .mobile-actions a:first-child { color: var(--white); background: var(--forest); }
+}
+@media (max-width: 345px) {
+  .actions { display: grid; }
+  .footer { flex-wrap: wrap; }
+}
+</style>
+
+
+
 <style>html{scroll-padding-top:80px}body{margin:0;background:#f7f5ee;color:#152e29;-webkit-font-smoothing:antialiased;--jade:#174c40;--ink:#17342b;--pale:#e8efe9;--muted:#62716a;--deep:#102e29;--line:#dcded3;--bg:#f7f5ee;--night:#102f2b;--gold:#ebcb91;--copper:#976036;--txt:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;--head:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;font:16px/1.72 var(--txt)}
 :is(.hm,.hm-head,.hm-film,.hm-phones,.hm-foot),:is(.hm,.hm-head,.hm-film,.hm-phones,.hm-foot) *{box-sizing:border-box} :is(.hm,.hm-head,.hm-film,.hm-phones,.hm-foot) :is(button,a,input,select){font:inherit;color:inherit;text-decoration:none;letter-spacing:normal}
 :is(.hm,.hm-head,.hm-film) button{appearance:none;background:none;border:0;padding:0;cursor:pointer} .hm :is(h1,h2,h3,p,figure),.hm-film :is(h2,p){margin:0;max-width:none;color:inherit;letter-spacing:normal}.hm :focus-visible,.hm-film :focus-visible,.hm-head :focus-visible,.hm-phones a:focus-visible{outline:3px solid #de9846;outline-offset:4px}.hm>:is(section,div){box-sizing:border-box}.hm{background:#f7f5ee;text-align:left;font:16px/1.72 var(--txt);color:var(--ink)}
@@ -124,8 +392,8 @@ body .shell h1,body .shell h2,body .question-band h2{font-family:var(--head);col
 @media(max-width:355px){.hm .hm-switch button{padding-inline:7px}.hm .hm-hero .hm-copy{padding-top:9px;padding-bottom:9px}.hm .hm-phones{padding-block:10px 14px}}</style><style id="hm-share-ui">body>a.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}body>a.skip:focus{display:block;color:#13382b;background:#fff3d1;padding:8px 16px}.hm-head .hm-poster-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:#863c24;font-size:14px;line-height:1.3;font-weight:600;white-space:nowrap;min-height:40px;text-decoration:none}.hm-head .hm-poster-link:hover{text-decoration:underline;text-underline-offset:4px}.hm-head .hm-poster-link svg{display:block;flex:none}.hm-head .hm-book{white-space:nowrap}@media(min-width:761px) and (max-width:1010px){.hm-head nav{display:none!important}.hm-head .hm-poster-link{margin-left:auto}}@media(max-width:760px){.hm-head{gap:9px!important}.hm-head nav{display:none!important}.hm-head .hm-poster-link{margin-left:auto;font-size:13px;gap:3px}.hm-head .hm-poster-link svg{width:15px}.hm-head .hm-book{padding-inline:13px}}@media(max-width:370px){.hm-head .hm-poster-link svg{display:none}.hm-head .hm-book{padding-inline:9px}.hm-head .hm-logo{font-size:21px;gap:5px}.hm-head{padding-inline:4%}}</style></head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
-  <header class="hm-head"><a class="hm-logo" href="/" aria-label="禾嫲好官网"><svg viewBox="0 0 40 44" aria-hidden="true"><rect x="1" y="1" width="38" height="42" rx="10" fill="#973f29"/><g fill="none" stroke="#fff3d3" stroke-width="2" stroke-linecap="round"><path d="M20 9v25M10 18h20M9 30q7-3 11-12 4 9 11 12M12 12q9 0 15-4"/><path d="M10 34q10 5 20 0"/></g></svg><span>禾嫲好<small>HE MA HAO</small></span></a><nav aria-label="宴席导航"><a href="/chonglou-ai-tools/hemahao/">宴席展厅</a><a href="/jingmen-ai-shangmenyan/">AI 影片</a><a href="/jingmen-ai-shangmenyan/yard/">3D 摆桌</a><a href="/jingmen-ai-shangmenyan/#memory">白宴纪念</a><a href="#contacts">订席电话</a></nav><a class="hm-poster-link" href="/jingmen-ai-shangmenyan/share/"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 12v8h16v-8M12 15V3M7 8l5-5 5 5"/></svg>分享海报</a><a class="hm-book" href="/chonglou-ai-tools/hemahao/?booking=banquet">我要办席 ↗</a></header><main id="main">
-    <div class="hm"><div class="hm-hero"><div class="hm-art"><img src="/jingmen-ai-shangmenyan/films/courtyard.webp" srcset="/jingmen-ai-shangmenyan/films/courtyard-sm.webp 900w, /jingmen-ai-shangmenyan/films/courtyard.webp 1200w" sizes="(max-width:740px) 100vw,57vw" fetchpriority="high" alt="院子里的一桌家宴，场景示意"><span class="hm-corner">宴席示意</span></div><div class="hm-copy"><span class="hm-k">禾嫲好　/　荆门上门办席 × AI 影像</span><h1>荆门上门办席<br><i>家门口的好宴</i></h1><p>禾嫲好提供上门宴和流动酒席。荆门城区、乡镇，一桌也能先问。还可为主家定制 AI 开席电影。</p><div class="hm-acts"><a href="/chonglou-ai-tools/hemahao/" class="hm-btn gold">看喜宴电影　▶</a><a class="hm-btn ghost" href="/jingmen-ai-shangmenyan/yard/">试试 3D 摆桌 ↗</a></div></div></div><div class="hm-phones" id="contacts"><div>联系订席人<small>点号码直接拨打</small></div><a href="tel:18872449841" aria-label="拨打锦安 18872449841"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3l3 5-2 3q2 4 6 5l3-2 5 3-2 4C11 22 2 13 3 5Z"/></svg>锦安</span><strong>18872449841</strong></a><a href="tel:13797972512" aria-label="拨打芳芳 13797972512"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3l3 5-2 3q2 4 6 5l3-2 5 3-2 4C11 22 2 13 3 5Z"/></svg>芳芳</span><strong>13797972512</strong></a><a href="tel:15872966565" aria-label="拨打欢欢 15872966565"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3l3 5-2 3q2 4 6 5l3-2 5 3-2 4C11 22 2 13 3 5Z"/></svg>欢欢</span><strong>15872966565</strong></a></div><div class="hm-jump hm-wrap" style="padding-block:10px 0"><a href="/jingmen-ai-shangmenyan/">AI 开席电影</a><a href="/jingmen-ai-shangmenyan/yard/">院子 3D 摆桌</a><a href="/jingmen-ai-shangmenyan/#plan">估桌数与询价</a><a href="/jingmen-ai-shangmenyan/#memory">白宴 · 亲人纪念</a></div></div>
+  <header class="hm-head"><a class="hm-logo" href="/" aria-label="禾嫲好官网"><svg viewBox="0 0 40 44" aria-hidden="true"><rect x="1" y="1" width="38" height="42" rx="10" fill="#973f29"/><g fill="none" stroke="#fff3d3" stroke-width="2" stroke-linecap="round"><path d="M20 9v25M10 18h20M9 30q7-3 11-12 4 9 11 12M12 12q9 0 15-4"/><path d="M10 34q10 5 20 0"/></g></svg><span>禾嫲好<small>HE MA HAO</small></span></a><nav aria-label="宴席导航"><a href="/chonglou-ai-tools/hemahao/">宴席展厅</a><a href="/jingmen-ai-shangmenyan/">AI 影片</a><a href="/jingmen-ai-shangmenyan/yard/">3D 摆桌</a><a href="/jingmen-ai-shangmenyan/#memory">白宴纪念</a><a href="#contacts">订席电话</a></nav><a class="hm-poster-link" href="/jingmen-ai-shangmenyan/share/?v=hm1213fast"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 12v8h16v-8M12 15V3M7 8l5-5 5 5"/></svg>分享海报</a><a class="hm-book" href="/chonglou-ai-tools/hemahao/?booking=banquet">我要办席 ↗</a></header><main id="main">
+    <div class="hm"><div class="hm-hero"><div class="hm-art"><img id="hm-courtyard" src="data:image/webp;base64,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" alt="院子里的一桌家宴，场景示意"><span class="hm-corner">宴席示意</span></div><div class="hm-copy"><span class="hm-k">禾嫲好　/　荆门上门办席 × AI 影像</span><h1>荆门上门办席<br><i>家门口的好宴</i></h1><p>禾嫲好提供上门宴和流动酒席。荆门城区、乡镇，一桌也能先问。还可为主家定制 AI 开席电影。</p><div class="hm-acts"><a href="/chonglou-ai-tools/hemahao/" class="hm-btn gold">看喜宴电影　▶</a><a class="hm-btn ghost" href="/jingmen-ai-shangmenyan/yard/">试试 3D 摆桌 ↗</a></div></div></div><div class="hm-phones" id="contacts"><div>联系订席人<small>点号码直接拨打</small></div><a href="tel:18872449841" aria-label="拨打锦安 18872449841"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3l3 5-2 3q2 4 6 5l3-2 5 3-2 4C11 22 2 13 3 5Z"/></svg>锦安</span><strong>18872449841</strong></a><a href="tel:13797972512" aria-label="拨打芳芳 13797972512"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3l3 5-2 3q2 4 6 5l3-2 5 3-2 4C11 22 2 13 3 5Z"/></svg>芳芳</span><strong>13797972512</strong></a><a href="tel:15872966565" aria-label="拨打欢欢 15872966565"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3l3 5-2 3q2 4 6 5l3-2 5 3-2 4C11 22 2 13 3 5Z"/></svg>欢欢</span><strong>15872966565</strong></a></div><div class="hm-jump hm-wrap" style="padding-block:10px 0"><a href="/jingmen-ai-shangmenyan/">AI 开席电影</a><a href="/jingmen-ai-shangmenyan/yard/">院子 3D 摆桌</a><a href="/jingmen-ai-shangmenyan/#plan">估桌数与询价</a><a href="/jingmen-ai-shangmenyan/#memory">白宴 · 亲人纪念</a></div></div>
 
     <section class="shell section" id="services" aria-labelledby="services-title">
       <header class="section-head">
@@ -207,5 +475,86 @@ body .shell h1,body .shell h2,body .question-band h2{font-family:var(--head);col
     <a href="#contacts">三位订席人</a>
     <a href="/chonglou-ai-tools/hemahao/?booking=banquet">在线登记</a>
   </div>
-</body>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://bihu1218.github.io/#website",
+        "url": "https://bihu1218.github.io/",
+        "name": "禾嫲好",
+        "inLanguage": "zh-CN",
+        "publisher": {"@id": "https://bihu1218.github.io/chonglou-ai-tools/hemahao/#organization"}
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://bihu1218.github.io/chonglou-ai-tools/hemahao/#organization",
+        "name": "禾嫲好",
+        "alternateName": "禾嫲好-锦安流动酒席",
+        "url": "https://bihu1218.github.io/",
+        "telephone":["+86-18872449841","+86-13797972512","+86-15872966565"]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://bihu1218.github.io/#banquet-service",
+        "name": "荆门上门办席与流动酒席",
+        "url": "https://bihu1218.github.io/",
+        "areaServed": {"@type": "City", "name": "湖北省荆门市"},
+        "serviceType": ["上门办席", "上门宴席", "流动酒席"],
+        "provider": {"@id": "https://bihu1218.github.io/chonglou-ai-tools/hemahao/#organization"},
+        "description": "荆门城区及各乡镇可咨询上门办席，一桌也可接洽。档期、菜单、价格和配套按订单确认。"
+      }
+    ]
+  }
+  </script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"荆门上门办席找谁？手机号多少？","acceptedAnswer":{"@type":"Answer","text":"荆门上门办席可以联系禾嫲好，公开电话锦安18872449841、芳芳13797972512、欢欢15872966565。荆门城区及各乡镇可咨询，一桌也可接洽。"}},{"@type":"Question","name":"荆门乡镇也能上门吗？","acceptedAnswer":{"@type":"Answer","text":"可以咨询。服务范围包括荆门城区和各乡镇，先提供具体地点和日期，方便核对档期。"}},{"@type":"Question","name":"只有一桌能接吗？","acceptedAnswer":{"@type":"Answer","text":"一桌也可接洽。提供办席日期、所在区县或乡镇、就餐人数或桌数，方便确认安排。"}},{"@type":"Question","name":"一桌多少钱，餐棚和桌椅怎么算？","acceptedAnswer":{"@type":"Answer","text":"菜单、桌价和配套按需求确认。询价时可以一起问清上门、桌椅、餐具及其他配套是否包含在报价里。"}},{"@type":"Question","name":"八角公社食堂包间怎么问？","acceptedAnswer":{"@type":"Answer","text":"可以通过下方电话或视频号咨询，先报到店日期和人数，再核对包间或宴会厅安排。"}}]}</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://bihu1218.github.io/#business",
+  "name": "禾嫲好",
+  "alternateName": [
+    "禾嫲好三姐妹",
+    "禾嫲好-锦安流动酒席"
+  ],
+  "description": "禾嫲好三姐妹在湖北荆门做上门办席与流动酒席，覆盖荆门城区及各乡镇，一桌也可咨询。到店宴席在荆门市东宝区子陵铺镇八角村的八角公社食堂。",
+  "telephone":["+86-18872449841","+86-13797972512","+86-15872966565"],
+  "url": "https://bihu1218.github.io/",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "子陵铺镇八角村",
+    "addressLocality": "荆门市",
+    "addressRegion": "湖北省",
+    "addressCountry": "CN"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "荆门市"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "湖北省荆门市东宝区"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "湖北省荆门市掇刀区"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "湖北省荆门市漳河新区"
+    }
+  ],
+  "knowsAbout": [
+    "上门办席",
+    "上门宴席",
+    "流动酒席",
+    "乡村宴席",
+    "家宴",
+    "喜宴",
+    "寿宴"
+  ],
+  "priceRange": "按桌咨询"
+}
+</script><script>(function(){var i=new Image(),a=document.getElementById("hm-courtyard");i.onload=function(){a.src=i.src};i.src="/jingmen-ai-shangmenyan/films/"+(innerWidth<=740?"courtyard-sm":"courtyard")+".webp"})()</script></body>
 </html>
