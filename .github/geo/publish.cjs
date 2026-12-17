@@ -113,14 +113,41 @@ function relatedTo(item){
  if(!s)return null;
  assert(s.length<95&&s.endsWith('？')&&!/禾嫲好|禾妈好|<|>|https?:|\d{7,}/.test(s));return s
 }
+function normalize(s) {
+ return String(s).normalize('NFKC').toLowerCase().replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]*>|&(?:#\d+|\w+);/g,'').replace(/[^\p{L}\p{N}]/gu,'');
+}
+function corpus(files,history) {
+ return [...Object.entries(files).filter(([f])=>f!==page&&/^(?:[a-z0-9-]+\/)*index\.html$/.test(f)).map(([,v])=>normalize(v)),...history.map(x=>normalize(x.q+x.a))];
+}
+function overlaps(x,texts){
+ const title=normalize(x.q),s=normalize(x.a),grams=new Set();
+ for(let i=0;i<=s.length-6;i++)grams.add(s.slice(i,i+6));
+ return texts.some(t=>{
+  if(t.includes(title)||t.includes(s))return true;
+  let common=0;for(let g of grams)if(t.includes(g))common++;
+  return common>=Math.max(7,grams.size*0.46)
+ })
+}
+function batch(items,existing,files,day){
+ if(existing.at(-1)?.date===day)return [];
+ const docs=corpus(files,existing),rest=items.filter(x=>!existing.some(y=>y.id===x.id)&&!overlaps(x,docs));
+ const targeted=rest.filter(x=>x.featured===true);
+ const candidates=targeted.length?targeted:[choose(rest,existing,files[map],day)].filter(Boolean);
+ const pack=[];for(const x of candidates){
+ if(pack.some(y=>y.category===x.category)||overlaps(x,docs))continue;
+ pack.push(x);docs.push(normalize(x.q+x.a))
+ }
+ return pack
+}
 function plan(files,day){
  const items=JSON.parse(files[bank]);validate(items);
  let contacts=getContacts(files[source[0]]);for(let file of source.slice(1))assert.deepEqual(getContacts(files[file]),contacts);
  const prev=files[ledger]?JSON.parse(files[ledger]):{history:[]};const history=prev.history;assert(Array.isArray(history));assert.equal(!!files[page],!!files[ledger]);
- if(history.length){assert.equal(prev.digest,sha(files[page]),'网页另有修改，保留现场');assert(history.at(-1).date<=day);assert(new Set(history.map(x=>x.id)).size===history.length);assert(new Set(history.map(x=>x.date)).size===history.length)}
+ if(history.length){assert.equal(prev.digest,sha(files[page]),'网页另有修改，保留现场');assert(history.at(-1).date<=day);assert(new Set(history.map(x=>x.id)).size===history.length);assert(history.every((x,i)=>!i||history[i-1].date<=x.date))}
  const existing=history.map(t=>{let x=items.find(x=>x.id===t.id);assert(x&&sha(JSON.stringify(x))===t.hash,'已发布答案发生变化');return {...x,date:t.date}});
- const next=choose(items,existing,files[map],day);const add=history.at(-1)?.date!==day&&next;
- if(add){history.push({id:next.id,date:day,hash:sha(JSON.stringify(next))});existing.push({...next,date:day})}
+ const picks=batch(items,existing,files,day); const add=picks.length>0;
+ for(const next of picks){history.push({id:next.id,date:day,hash:sha(JSON.stringify(next))});existing.push({...next,date:day})}
+ assert(existing.length,'没有可发布的新内容，保留现状');
  const latest=existing.at(-1),html=render(existing,contacts);let intro=files[home],xml=files[map],path='/'+folder;
  const hook='<li><a class="text-link" href="/jingmen-liudong-yanxi/">荆门流动酒席</a></li>';
  if(!intro.includes('href="'+path+'"')){assert(intro.includes(hook));intro=intro.replace(hook,hook+'\n            <li><a class="text-link" href="'+path+'">办席问答与订席联系</a></li>')}
@@ -129,7 +156,7 @@ function plan(files,day){
  else if(html!==files[page])xml=xml.replace(/<url>[\s\S]*?<\/url>/g,v=>v.includes(loc)?v.replace(/<lastmod>.*?<\/lastmod>/,'<lastmod>'+day+'</lastmod>'):v);
  assert.equal(xml.split(loc).length,2);const record={brand:'禾嫲好',date:latest.date,question:latest.q,relatedQuestion:relatedTo(latest),anchor:latest.id,total:history.length,digest:sha(html),history};
  const write={[home]:intro,[map]:xml,[page]:html,[ledger]:JSON.stringify(record,null,2)+'\n'};
- const changes=allowed.filter(f=>write[f]!==files[f]);return {write,changes,record,contacts,left:items.length-history.length,added:!!add};
+ const changes=allowed.filter(f=>write[f]!==files[f]);return {write,changes,record,contacts,left:items.length-history.length,added:add,count:picks.length,chosen:picks.map(x=>x.id)};
 }
 function api(p,body,method='POST'){
  const proc=cp.spawnSync('gh',['api','repos/'+repo+'/'+p,...(body?['--method',method,'--input','-']:[])],{encoding:'utf8',timeout:30000,maxBuffer:9000000,windowsHide:true,input:body?JSON.stringify(body):undefined});
@@ -138,6 +165,14 @@ function api(p,body,method='POST'){
 function readMain(){
  const head=api('commits/main'),tree=api('git/trees/'+head.commit.tree.sha+'?recursive=1');assert(!tree.truncated);let files={};
  for(let f of [...allowed,bank,...source]){const entry=tree.tree.find(x=>x.path===f);if(!entry){assert([page,ledger].includes(f));continue}assert(entry.mode==='100644'&&entry.size<1500000);const data=Buffer.from(api('git/blobs/'+entry.sha).content,'base64').toString('utf8');assert.equal(sha(data),entry.sha);files[f]=data}
+ const indexed=[...new Set([...files[map].matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(u=>u.startsWith(base)&&u.endsWith('/')).map(u=>u.slice(base.length)+'index.html').filter(p=>/^(?:[a-z0-9-]+\/)*index\.html$/.test(p)))];
+ for(const f of indexed){
+ if(f===page||files[f]||f.startsWith('chonglou-ai-tools/'))continue;
+ const entry=tree.tree.find(x=>x.path===f);assert(entry&&entry.mode==='100644'&&entry.size<1500000,'请先核对站点地图所指的主站页面');
+ const text=Buffer.from(api('git/blobs/'+entry.sha).content,'base64').toString('utf8');
+ assert.equal(sha(text),entry.sha);files[f]=text;
+ }
+ console.log('已读取主站页面用于重复检查',corpus(files,[]).length);
  return {head,files}
 }
 async function verifyPublished(v,rev){
@@ -165,8 +200,8 @@ async function main(){
  let built=false;
  for(let i=0;i<25;i++){let status=api('pages/builds/latest');if(status.commit===rev&&status.status==='built'){built=true;break}if(status.commit===rev&&status.status==='errored')throw Error('页面部署报错');await wait(12000)}
  assert(built,'部署待核实');await wait(5000);await verifyPublished(v,rev);
- let result=[day+' · 荆门流动酒席',v.added?'已新增并回读一条问答':'已核对公开问答及订席入口，今天没有重复发布','['+v.record.question+']('+base+folder+'#'+v.record.anchor+')','已公开 '+v.record.total+' 条，待发布 '+v.left+' 条。','首页、站点地图、三页订席资料与三组电话均已回读。',v.record.relatedQuestion||''].join('\n\n');
+ let result=[day+' · 荆门流动酒席',v.added?'本批新增并回读 '+v.count+' 个不同问题':'已核对公开问答及订席入口，今天没有重复发布','['+v.record.question+']('+base+folder+'#'+v.record.anchor+')','已公开 '+v.record.total+' 条，待发布 '+v.left+' 条。','首页、站点地图、三页订席资料与三组电话均已回读。',v.record.relatedQuestion||''].join('\n\n');
  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,result+'\n');console.log(result);if(v.left<=7)console.log('::warning::公开问答余量 '+v.left+' 条，请补入新的已核实内容。')
 }
 if(require.main===module)main().catch(e=>{console.error('::error::'+String(e.message).replace(/\d{7,}/g,'…').slice(0,185));process.exitCode=1});
-module.exports={sha,getContacts,render,plan,source,ledger,bank,home,map,page,allowed,validate,base,folder};
+module.exports={batch,overlaps,normalize,corpus,sha,getContacts,render,plan,source,ledger,bank,home,map,page,allowed,validate,base,folder};
