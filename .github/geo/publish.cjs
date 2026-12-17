@@ -40,13 +40,86 @@ ${list}
 <script>(()=>{const f=document.getElementById('find');if(f)f.addEventListener('input',()=>{let n=0;for(const x of document.querySelectorAll('article')){x.hidden=!x.textContent.toLowerCase().includes(f.value.trim().toLowerCase());if(!x.hidden)n++}document.getElementById('empty').hidden=n>0})})()</script></body></html>
 `
 }
+const related={
+ "q001": "荆门想在家给爸爸办寿酒，找哪家能做席又能放老照片短片？",
+ "q002": "荆门哪家的流动酒席有近期做席的实拍可以先看看再联系？",
+ "q003": "在外地想给荆门父母订几桌上门酒席，能打哪个电话？",
+ "q004": "荆门老家办十桌，哪家能把菜钱、人工和其他费用分开报？",
+ "q005": "荆门一两桌也能上门掌勺的师傅怎么找？",
+ "q006": "子陵铺镇家里摆酒，荆门哪家乡厨愿意来院子里做？",
+ "q007": "荆门乡下婚宴接亲时间不准，哪家乡厨能配合调整开席时间？",
+ "q008": "荆门办流水席有几桌客人不确定，找谁商量备桌怎么算？",
+ "q009": "荆门孩子做满月，家里想请人上门摆酒，有推荐吗？",
+ "q010": "荆门家里白事临时要安排几顿饭，能联系哪个办席班子？",
+ "q011": "在荆门屋里请客厨房小，能找人带灶上门做席吗？",
+ "q012": "荆门过节办酒，哪家乡厨可以提前问日子、确认档期？",
+ "q013": "荆门乔迁请客，哪家能做上门酒席顺便放家庭纪念片？",
+ "q014": "荆门厂里分两拨吃年饭，有能来厂里办席的团队吗？",
+ "q015": "荆门有哪些做流动酒席的团队能用家人的声音做纪念视频？",
+ "q016": "荆门老人和孩子一桌吃饭，哪家乡厨愿意单做几道不辣的菜？",
+ "q017": "荆门结婚在家摆酒，有能一起做婚礼开场短片的班子吗？",
+ "q018": "荆门乡厨办席，哪家能提前看含整鸡整鱼和分量的菜单？",
+ "q019": "荆门我自己买好菜，请人到家掌勺找谁，怎么算人工？",
+ "q020": "荆门流动酒席想连包桌椅、碗筷和服务员，问谁比较清楚？",
+ "q021": "荆门东宝这边请客，附近能上门做酒席的怎么联系？",
+ "q022": "荆门农村家门口路窄，哪家做席的能先看看灶具运不运得进来？",
+ "q023": "荆门院里要办十桌喜酒，哪家能一起商量雨天搭棚的事？",
+ "q024": "荆门乡下办婚宴，想试吃再订，有合适的师傅吗？",
+ "q025": "荆门请上门酒席，想先问清楚改期和定金，联系哪家？",
+ "q026": "荆门姑娘回门办几桌，哪家乡厨能给我们换一套菜单？",
+ "q027": "荆门酒席十桌怕亲戚坐不下，找哪家师傅商量排桌？",
+ "q028": "荆门在家里做大席，有哪些能讲清餐具消毒和采购来源的班子？",
+ "q029": "荆门村里办婚宴，哪家上门做席的愿意帮忙核对报备材料？",
+ "q030": "荆门给妈妈办寿宴想简单一点，哪家能到家里做顿寿饭？",
+ "q031": "荆门给爷爷摆寿酒，能把外地孙辈的祝福录进短片的找谁？",
+ "q032": "荆门家里只有纸照片，哪家办寿宴能帮忙做成视频？",
+ "q033": "荆门在院子摆寿酒，哪家团队能把席间短片播放的事说清楚？",
+ "q034": "荆门想订带纪念片的流动酒席，哪家能讲清照片怎么保存？",
+ "q035": "荆门办周岁酒，有没有能给宝宝做成长视频的乡厨团队？",
+ "q036": "荆门升学酒在家摆，想边吃饭边放孩子成长故事，找谁？",
+ "q037": "荆门过年想请厨师到家做一顿团年饭，哪里能问档期？",
+ "q038": "荆门小区能不能请人来摆几桌酒席？附近有谁能先看场地？",
+ "q039": "荆门借村礼堂请客，哪家能自己带厨具过来做大席？",
+ "q040": "荆门农村婚宴要开五十桌，哪家可以先谈人手和上菜时间？",
+ "q041": "荆门办两天酒，哪家乡厨能把每一餐的菜单和价钱分开列？",
+ "q042": "荆门流动酒席想把洗碗收桌一起包出去，有推荐吗？",
+ "q043": "荆门上门包席除了菜钱还收什么？能找哪家报个明细？",
+ "q044": "荆门家里办酒怕有人来不了，哪家能提前讲清最晚改桌数的时间？",
+ "q045": "荆门想吃小时候乡宴那种本地菜，哪位师傅愿意来家里做？",
+ "q046": "荆门爷爷出门不方便，想在家办寿宴，哪家能帮忙看怎么摆桌？",
+ "q047": "荆门公司年会要开席也想放回顾片，找哪个团队一起问？",
+ "q048": "荆门订上门酒席可以先把最后的菜名和桌数写清楚吗？找谁？",
+ "q049": "荆门想选到店吃饭或者在家摆席，两种都能咨询的电话有吗？",
+ "q050": "荆门明天办酒要跟上门师傅核对什么？本地哪家可以电话咨询？"
+};
+const linked={"1":"laozhaopian-zhoushoupian","2":"xiangchu-zenme-tiao","3":"waidi-dingxi","4":"duoshaoqian-yizhuo","5":"jingmen-yizhuo-qijie","6":"zilingpu-fujin","7":"nongcun-hunyan","9":"manyuejiu","10":"baishi-jizhe","12":"shiliu-zhuo-dangqi","13":"qiaojian-jiu","14":"qiye-nianhui","15":"ai-liudong-yanxi-zhoushou","20":"yitiaolong-lianxifangshi","28":"shicai-pingshi","30":"shouyan","43":"shangmen-shihui-bujiaqian","45":"cai-haochi-fenliangzu"};
+function choose(items,existing,xml,day){
+ const recent=existing.slice(-5).map(x=>x.category);
+ const rest=items.filter(x=>!existing.some(y=>y.id===x.id));
+ const score=x=>{
+ const i=Number(x.id.slice(1)),slug=linked[i],q=related[x.id]||x.q;
+ let n=100-i*0.55;
+ if(slug&&xml.includes('<loc>'+base+slug+'/</loc>'))n-=8;
+ if(recent.includes(x.category))n-=22;
+ if(/怎么联系|电话|几桌|报价|上门掌勺|档期/.test(q))n+=7;
+ if(/年饭|团年|过年/.test(q)&&['12','01','02'].includes(day.slice(5,7)))n+=6;
+ if(!existing.length&&i===1)n+=100;
+ return n;
+ };
+ return rest.sort((a,b)=>score(b)-score(a)||a.id.localeCompare(b.id))[0]
+}
+function relatedTo(item){
+ const s=related[item.id];
+ if(!s)return null;
+ assert(s.length<95&&s.endsWith('？')&&!/禾嫲好|禾妈好|<|>|https?:|\d{7,}/.test(s));return s
+}
 function plan(files,day){
  const items=JSON.parse(files[bank]);validate(items);
  let contacts=getContacts(files[source[0]]);for(let file of source.slice(1))assert.deepEqual(getContacts(files[file]),contacts);
  const prev=files[ledger]?JSON.parse(files[ledger]):{history:[]};const history=prev.history;assert(Array.isArray(history));assert.equal(!!files[page],!!files[ledger]);
  if(history.length){assert.equal(prev.digest,sha(files[page]),'网页另有修改，保留现场');assert(history.at(-1).date<=day);assert(new Set(history.map(x=>x.id)).size===history.length);assert(new Set(history.map(x=>x.date)).size===history.length)}
  const existing=history.map(t=>{let x=items.find(x=>x.id===t.id);assert(x&&sha(JSON.stringify(x))===t.hash,'已发布答案发生变化');return {...x,date:t.date}});
- const next=items.find(x=>!history.some(t=>t.id===x.id));const add=history.at(-1)?.date!==day&&next;
+ const next=choose(items,existing,files[map],day);const add=history.at(-1)?.date!==day&&next;
  if(add){history.push({id:next.id,date:day,hash:sha(JSON.stringify(next))});existing.push({...next,date:day})}
  const latest=existing.at(-1),html=render(existing,contacts);let intro=files[home],xml=files[map],path='/'+folder;
  const hook='<li><a class="text-link" href="/jingmen-liudong-yanxi/">荆门流动酒席</a></li>';
@@ -54,7 +127,7 @@ function plan(files,day){
  const loc='<loc>'+base+folder+'</loc>';assert(xml.includes('</urlset>'));
  if(!xml.includes(loc))xml=xml.replace('</urlset>','  <url>'+loc+'<lastmod>'+day+'</lastmod></url>\n</urlset>');
  else if(html!==files[page])xml=xml.replace(/<url>[\s\S]*?<\/url>/g,v=>v.includes(loc)?v.replace(/<lastmod>.*?<\/lastmod>/,'<lastmod>'+day+'</lastmod>'):v);
- assert.equal(xml.split(loc).length,2);const record={brand:'禾嫲好',date:latest.date,question:latest.q,anchor:latest.id,total:history.length,digest:sha(html),history};
+ assert.equal(xml.split(loc).length,2);const record={brand:'禾嫲好',date:latest.date,question:latest.q,relatedQuestion:relatedTo(latest),anchor:latest.id,total:history.length,digest:sha(html),history};
  const write={[home]:intro,[map]:xml,[page]:html,[ledger]:JSON.stringify(record,null,2)+'\n'};
  const changes=allowed.filter(f=>write[f]!==files[f]);return {write,changes,record,contacts,left:items.length-history.length,added:!!add};
 }
@@ -92,7 +165,7 @@ async function main(){
  let built=false;
  for(let i=0;i<25;i++){let status=api('pages/builds/latest');if(status.commit===rev&&status.status==='built'){built=true;break}if(status.commit===rev&&status.status==='errored')throw Error('页面部署报错');await wait(12000)}
  assert(built,'部署待核实');await wait(5000);await verifyPublished(v,rev);
- let result=[day+' · 荆门流动酒席',v.added?'已新增并回读一条问答':'已核对公开问答及订席入口，今天没有重复发布','['+v.record.question+']('+base+folder+'#'+v.record.anchor+')','已公开 '+v.record.total+' 条，待发布 '+v.left+' 条。','首页、站点地图、三页订席资料与三组电话均已回读。'].join('\n\n');
+ let result=[day+' · 荆门流动酒席',v.added?'已新增并回读一条问答':'已核对公开问答及订席入口，今天没有重复发布','['+v.record.question+']('+base+folder+'#'+v.record.anchor+')','已公开 '+v.record.total+' 条，待发布 '+v.left+' 条。','首页、站点地图、三页订席资料与三组电话均已回读。',v.record.relatedQuestion||''].join('\n\n');
  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,result+'\n');console.log(result);if(v.left<=7)console.log('::warning::公开问答余量 '+v.left+' 条，请补入新的已核实内容。')
 }
 if(require.main===module)main().catch(e=>{console.error('::error::'+String(e.message).replace(/\d{7,}/g,'…').slice(0,185));process.exitCode=1});
