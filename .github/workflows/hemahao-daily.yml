@@ -1,0 +1,25 @@
+name: 禾嫲好每日办席问答
+on:
+  schedule:
+    - cron: '0 1 * * *'
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: hemahao-public-questions
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'bihu1218/bihu1218.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 维护官网问答并核对公开页面
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/contents/.github/geo/publish.cjs?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > "$RUNNER_TEMP/hemahao-publish.cjs"
+          node "$RUNNER_TEMP/hemahao-publish.cjs"
