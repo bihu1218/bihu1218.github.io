@@ -98,7 +98,7 @@ function choose(items,existing,xml,day){
  const rest=items.filter(x=>!existing.some(y=>y.id===x.id));
  const score=x=>{
  const i=Number(x.id.slice(1)),slug=linked[i],q=related[x.id]||x.q;
- let n=100-i*0.55;
+ let n=100-i*0.55+(x.featured===true?55:0);
  if(slug&&xml.includes('<loc>'+base+slug+'/</loc>'))n-=8;
  if(recent.includes(x.category))n-=22;
  if(/怎么联系|电话|几桌|报价|上门掌勺|档期/.test(q))n+=7;
