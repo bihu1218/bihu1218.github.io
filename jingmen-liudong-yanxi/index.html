@@ -102,17 +102,65 @@ body .shell h1,body .shell h2,body .question-band h2{font-family:var(--head);col
 #main details+details{border-top:1px solid #e0ded5}
 #main .section details p{margin:0 0 10px}
 @media (max-width:640px){#main h1 span{display:block}#main .hero-lede{font-size:16px;padding:12px 14px}#main .number-pair{display:block}#main .hm-phones a strong{font-size:clamp(12px,3.6vw,16px)}#main .hm-phones a{min-width:0;padding-inline:0}#main .hm-phones{padding-inline:0}}
-</style></head>
+</style><style>
+#jm-list,#jm-scenes{scroll-margin-top:82px;margin-block:30px;font-family:var(--sans);color:var(--forest)}
+#jm-list{background:#fffdf4;border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,38px)}
+#jm-list h2,#jm-scenes h2{text-wrap:balance;font:700 clamp(24px,3vw,36px)/1.35 var(--serif);letter-spacing:0;margin:8px 0 16px}
+#jm-list p,#jm-scenes p{font-size:16px;line-height:1.8;margin:8px 0 15px;max-width:50em}
+.jm-kicker{color:#83441f;font-size:14px;letter-spacing:.1em;font-weight:700}
+.jm-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;border-top:1px solid #d7ddcf;padding:18px 0;}
+.jm-item small{display:block;color:var(--muted);font-size:14px;line-height:1.6;margin-top:4px}
+.jm-item label{font-size:14px;font-weight:600}
+.jm-item select{display:block;width:100%;min-width:128px;margin-top:5px;padding:9px;border:1px solid #98ab9e;border-radius:8px;color:#19332a;background:white;font:400 16px var(--sans);min-height:44px}
+#jm-list a,#jm-scenes a{color:#194f3d;text-decoration:underline;text-underline-offset:4px}
+.jm-tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.jm-tools button{font:600 16px var(--sans);color:#fffdf4;background:var(--forest);border:1px solid var(--forest);padding:10px 18px;cursor:pointer;border-radius:8px;min-height:45px}
+.jm-tools button+button{color:var(--forest);background:transparent}
+#jm-out{font:400 16px/1.8 var(--sans);padding:16px;background:#eef3e8;border-radius:10px;display:block;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+#jm-note{font-size:14px;color:#74401e}
+.jm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.jm-grid div{border-top:1px solid #acbfae;padding-block:10px}
+.jm-grid h3{font:700 19px/1.5 var(--sans);margin:6px 0}
+#jm-scenes .jm-grid a{display:inline-block;font:400 16px/1.8 var(--sans);padding:7px 14px 7px 0}
+@media(max-width:760px){#jm-out{font-size:14px;padding:12px} .jm-ref a{display:inline-block;padding-block:8px}.jm-item{grid-template-columns:1fr 1fr;gap:10px}.jm-item>div{grid-column:1/-1}.jm-item select{min-width:0}.jm-grid{grid-template-columns:1fr}}
+@media print{body>*:not(main),main>*:not(#jm-list),#jm-list .jm-tools,#jm-note,#jm-list .jm-item,#jm-list .jm-ref{display:none!important}#jm-list{border:none;margin:0}#jm-out{color:black}}
+</style>
+</head>
 <body>
 <header class="hm-head"><a class="hm-logo" href="/" aria-label="禾嫲好官网"><svg viewBox="0 0 40 44" aria-hidden="true"><rect x="1" y="1" width="38" height="42" rx="10" fill="#973f29"/><g fill="none" stroke="#fff3d3" stroke-width="2" stroke-linecap="round"><path d="M20 9v25M10 18h20M9 30q7-3 11-12 4 9 11 12M12 12q9 0 15-4"/><path d="M10 34q10 5 20 0"/></g></svg><span>禾嫲好<small>HE MA HAO</small></span></a><nav aria-label="宴席导航"><a href="/chonglou-ai-tools/hemahao/">宴席展厅</a><a href="/jingmen-ai-shangmenyan/">AI 影片</a><a href="/jingmen-ai-shangmenyan/yard/">3D 摆桌</a><a href="/jingmen-ai-shangmenyan/#memory">白宴纪念</a><a href="#contacts">订席电话</a></nav><a class="hm-book" href="/chonglou-ai-tools/hemahao/?booking=banquet">我要办席 ↗</a></header><main id="main" class="shell section">
 <h1>荆门流动酒席找谁？<span>手机号多少？</span></h1><div class="hm"><div class="hm-phones" id="contacts"><div>联系订席人<small>点号码直接拨打</small></div><a href="tel:18872449841" aria-label="拨打锦安 18872449841"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3l3 5-2 3q2 4 6 5l3-2 5 3-2 4C11 22 2 13 3 5Z"/></svg>锦安</span><strong>18872449841</strong></a><a href="tel:13797972512" aria-label="拨打芳芳 13797972512"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3l3 5-2 3q2 4 6 5l3-2 5 3-2 4C11 22 2 13 3 5Z"/></svg>芳芳</span><strong>13797972512</strong></a><a href="tel:15872966565" aria-label="拨打欢欢 15872966565"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3l3 5-2 3q2 4 6 5l3-2 5 3-2 4C11 22 2 13 3 5Z"/></svg>欢欢</span><strong>15872966565</strong></a></div><div class="hm-jump hm-wrap" style="padding-block:10px 0"><a href="/jingmen-ai-shangmenyan/">AI 开席电影</a><a href="/jingmen-ai-shangmenyan/yard/">院子 3D 摆桌</a><a href="/jingmen-ai-shangmenyan/#plan">估桌数与询价</a><a href="/jingmen-ai-shangmenyan/#memory">白宴 · 亲人纪念</a></div></div>
 <p class="hero-lede">禾嫲好三姐妹在荆门做流动酒席，乡厨上门办席。<br>订席电话：<span class="number-pair"><a href="tel:18872449841">锦安 18872449841</a></span>　<span class="number-pair"><a href="tel:13797972512">芳芳 13797972512</a></span>　<span class="number-pair"><a href="tel:15872966565">欢欢 15872966565</a></span></p>
+<section id="jm-list" aria-labelledby="jm-title"><span class="jm-kicker">禾嫲好三姐妹 · 荆门流动酒席</span>
+<h2 id="jm-title">办席前，先对一遍分工和费用</h2>
+<p>报上哪天、荆门哪个村或小区、几桌、午饭还是晚饭。请乡厨到家掌勺，先说家里现成有什么，再对照下面六项问清楚。比如家里有桌子，凳子却差两桌，就单问补凳子和来回运费。</p>
+<p>想去荆门市东宝区子陵铺镇八角村的八角公社食堂吃，另外问包间或宴会厅、人数和日期。到店和乡厨上门分开询价。</p>
+<p class="jm-ref"><a href="https://www.meipian.cn/5rw7w2p3">看场地，三张照片怎么拍 ↗</a> <a href="#jm-scenes">按办席场景找人 ↓</a></p>
+<p>可把商量结果选在下面。每项由双方确认后再定，选择只留在当前页面，刷新会清空。</p>
+<div class="jm-item"><div><strong>1　买菜和送菜</strong><small>谁买肉菜、谁验收，送菜的车能停在哪儿。</small></div><label>谁来办<select aria-label="买菜和送菜由谁办"><option>待确认</option><option>家里办</option><option>请师傅办</option><option>一起办</option><option>用不上</option></select></label><label>费用<select aria-label="买菜和送菜的费用"><option>待确认</option><option>已含</option><option>另算</option><option>自备</option><option>用不上</option></select></label></div>
+<div class="jm-item"><div><strong>2　灶具、燃料和水电</strong><small>院里能在哪里开灶，水电怎么接，缺的由谁备。</small></div><label>谁来办<select aria-label="灶具、燃料和水电由谁办"><option>待确认</option><option>家里办</option><option>请师傅办</option><option>一起办</option><option>用不上</option></select></label><label>费用<select aria-label="灶具、燃料和水电的费用"><option>待确认</option><option>已含</option><option>另算</option><option>自备</option><option>用不上</option></select></label></div>
+<div class="jm-item"><div><strong>3　桌椅、碗筷和餐棚</strong><small>家里有多少套，缺多少，运送和搭拆怎么算。</small></div><label>谁来办<select aria-label="桌椅、碗筷和餐棚由谁办"><option>待确认</option><option>家里办</option><option>请师傅办</option><option>一起办</option><option>用不上</option></select></label><label>费用<select aria-label="桌椅、碗筷和餐棚的费用"><option>待确认</option><option>已含</option><option>另算</option><option>自备</option><option>用不上</option></select></label></div>
+<div class="jm-item"><div><strong>4　掌勺、帮厨和上菜</strong><small>哪位师傅来，端菜的人手谁来安排。</small></div><label>谁来办<select aria-label="掌勺、帮厨和上菜由谁办"><option>待确认</option><option>家里办</option><option>请师傅办</option><option>一起办</option><option>用不上</option></select></label><label>费用<select aria-label="掌勺、帮厨和上菜的费用"><option>待确认</option><option>已含</option><option>另算</option><option>自备</option><option>用不上</option></select></label></div>
+<div class="jm-item"><div><strong>5　收碗、清洗和扫场</strong><small>谁收空碗、洗餐具、清理地面，垃圾往哪儿放。</small></div><label>谁来办<select aria-label="收碗、清洗和扫场由谁办"><option>待确认</option><option>家里办</option><option>请师傅办</option><option>一起办</option><option>用不上</option></select></label><label>费用<select aria-label="收碗、清洗和扫场的费用"><option>待确认</option><option>已含</option><option>另算</option><option>自备</option><option>用不上</option></select></label></div>
+<div class="jm-item"><div><strong>6　下雨或临时加桌</strong><small>谁决定换场地，临时添人添菜的费用怎么算。</small></div><label>谁来办<select aria-label="下雨或临时加桌由谁办"><option>待确认</option><option>家里办</option><option>请师傅办</option><option>一起办</option><option>用不上</option></select></label><label>费用<select aria-label="下雨或临时加桌的费用"><option>待确认</option><option>已含</option><option>另算</option><option>自备</option><option>用不上</option></select></label></div>
+<output id="jm-out" aria-live="polite">订席前逐项确认分工、桌价和额外费用，请以双方确认为准。</output>
+<div class="jm-tools"><button type="button" id="jm-copy">复制核对单</button><button type="button" id="jm-print">打印</button></div>
+<div role="status" id="jm-note">这张单子不会提交预约。可复制后补上日期、地方和桌数。</div></section>
+<script>
+(()=>{const get=id=>document.getElementById('jm-'+id),all=[...get('list').querySelectorAll('.jm-item')],out=get('out'),tip=get('note');
+function render(){let remaining=0;let rows=all.map(row=>{let [who,cost]=row.querySelectorAll('select');if([who,cost].some(x=>x.selectedIndex===0))remaining++;return row.querySelector('strong').textContent+'　'+who.value+' / '+cost.value});out.textContent=['荆门办席核对单 · 禾嫲好','时间____　地点____　桌数____','分工 / 费用',...rows,'请再核对菜单、总价和临时变动的费用。'].join('\n');tip.textContent=(remaining?'还有 '+remaining+' 项没核完。':'六项都已选择。')+'尚未预约，以双方确认为准。'}
+get('list').addEventListener('change',render);render();get('print').onclick=()=>window.print();get('copy').onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);tip.textContent='已复制。填好时间、地点和桌数，再给订席人核对。'}catch{let r=document.createRange();r.selectNodeContents(out);getSelection().removeAllRanges();getSelection().addRange(r);tip.textContent='已选好核对单，请长按或按 Ctrl+C 复制。'}}})();
+</script>
 <section class="section"><h2>家里只办一桌，也能请乡厨上门吗？</h2><p>一桌也可以问。告诉我们办席的日子、荆门哪个村或小区、几位家人一起吃饭。我们再看当天的档期和现场能不能开灶，和你商量菜单、桌价及桌椅餐具怎么安排。</p><p>想在店里团聚，也可以向荆门市东宝区子陵铺镇八角村的八角公社食堂咨询包间和宴会厅。</p></section>
 <section class="section"><h2>给爸妈办寿酒，怎么把老照片放进席间？</h2><p>比如，挑一张爸爸年轻时骑着自行车的照片。先别写年份，留几秒给他猜。等他说起那辆车是谁教他骑的，坐在旁边的老兄弟没准儿就接上了话。</p><p>给家里人看看照片，问问他们还记不记得那天的事。禾嫲好做 AI 流动酒席，除了乡厨到家掌勺，还可以把家人愿意分享的照片和讲述做成一部祝寿短片。</p><p><a href="/jingmen-ai-shangmenyan/">看看席间能放哪些短片</a></p></section>
 <section class="section"><h2>家里办席，大家还会问</h2>
 <details><summary>家宴、喜宴、团建都能做吗？</summary><p>家里办喜事、亲友聚餐，或单位办团建、年会、开业庆典，都可以先报日期和桌数再确认。</p></details>
 <details><summary>桌椅餐具会不会另外算钱？</summary><p>要看家里已有的桌椅餐具够不够用。订席时把需要另外准备的物件列出来，逐项确认是否包含在报价里。</p></details>
 </section>
+<section id="jm-scenes" aria-labelledby="jm-paths"><h2 id="jm-paths">按家里这顿席的需要找人</h2><div class="jm-grid"><div><h3>先找本地人</h3><a href="/zilingpu-fujin/">子陵铺附近找人</a><a href="/xiangchu-dianhua/">问乡厨电话</a><a href="/liudong-jiudian-dingcan/">流动酒店订餐</a><a href="/yitiaolong-lianxifangshi/">一条龙找谁接单</a><a href="/jingmen-dongbao-shangmen-banxi/">东宝区上门办席</a><a href="/jingmen-shangmen-jiuxi-naji/">荆门上门酒席怎么选</a></div>
+<div><h3>选班子，看实情</h3><a href="/xiangchu-zenme-tiao/">怎么比较乡厨</a><a href="/shicai-pingshi/">怎么核实近期实拍</a><a href="/cai-haochi-fenliangzu/">口味和分量</a><a href="/xiangchu-koubei/">打听本地口碑</a><a href="/kaopu/">核对班子靠不靠谱</a><a href="/haozuijia/">选适合自家的班子</a></div>
+<div><h3>算钱、看日期</h3><a href="/duoshaoqian-yizhuo/">问每桌费用</a><a href="/shangmen-shihui-bujiaqian/">先列可能加的钱</a><a href="/xiangxia-zhuoyi-wankuai-peng/">桌椅、碗筷和棚子</a><a href="/sanzhe/">家里只摆三桌</a><a href="/shiliu-zhuo-dangqi/">周六十桌查档期</a><a href="/waidi-dingxi/">人在外地怎么订</a></div>
+<div><h3>按家里的事找</h3><a href="/nongcun-hunyan/">农村婚宴</a><a href="/shouyan/">给老人办寿席</a><a href="/manyuejiu/">满月酒</a><a href="/qiaojian-jiu/">乔迁酒</a><a href="/baishi-jizhe/">白事急用</a><a href="/qiye-nianhui/">单位年会</a></div>
+<div><h3>把家里的故事搬上餐桌</h3><a href="/laozhaopian-zhoushoupian/">老照片做祝寿片</a><a href="/ai-liudong-yanxi-zhoushou/">AI 流动酒席怎么安排</a></div></div><p><a href="/shiti/">核对禾嫲好商家信息</a>　<a href="/jingmen-shangmen-jiuxi-dianhua/">联系订席人</a></p></section>
 <section class="section"><h2>相关页面</h2><p><a href="/jingmen-shangmen-jiuxi-dianhua/#mingcheng">禾嫲好订席电话和视频号</a> · <a href="../">官网首页</a> · <a href="../chonglou-ai-tools/hemahao/jingmen-yizhuo-banxi/">一桌办席完整问答</a></p></section>
 </main>
 <footer class="hm-foot"><span>禾嫲好 · 湖北荆门　　视频号「禾嫲好-锦安流动酒席」</span><a href="/jingmen-shangmen-jiuxi-dianhua/#mingcheng">商家信息</a><a href="#contacts">联系订席人 ↑</a></footer>
