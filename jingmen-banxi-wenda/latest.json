@@ -1,11 +1,11 @@
 {
   "brand": "禾嫲好",
-  "date": "2026-12-18",
-  "question": "爸妈想到八角公社食堂吃席，亲戚想在家摆酒，两边怎么问？",
-  "relatedQuestion": "荆门想选到店吃饭或者在家摆席，两种都能咨询的电话有吗？",
-  "anchor": "q049",
-  "total": 3,
-  "digest": "4f41e00771e1d1845301dd3d4f12d3758eb1d3cd",
+  "date": "2026-12-19",
+  "question": "荆门家里只有一桌客，没那么多板凳和碗筷，能请人来做饭吗？",
+  "relatedQuestion": null,
+  "anchor": "q052",
+  "total": 6,
+  "digest": "abce7e6d2da5dbdd5b994940b92f6699ce0366ad",
   "history": [
     {
       "id": "q001",
@@ -21,6 +21,21 @@
       "id": "q049",
       "date": "2026-12-18",
       "hash": "c049ed812ec09b376cf063244a21813fdc2283fa"
+    },
+    {
+      "id": "q004",
+      "date": "2026-12-19",
+      "hash": "0ad8c207f0f2e0a7a18222b640ce29cd9398adc0"
+    },
+    {
+      "id": "q051",
+      "date": "2026-12-19",
+      "hash": "f1846c317865411b28ddb3f3e0e7fb21614f4026"
+    },
+    {
+      "id": "q052",
+      "date": "2026-12-19",
+      "hash": "b01d316e90940d907361227ec0c5216e3d4066fe"
     }
   ]
 }
